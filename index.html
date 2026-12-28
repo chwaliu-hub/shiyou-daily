@@ -2,1992 +2,317 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>食悠餐桌 每日收支</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>食悠餐桌記帳</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f4f0;color:#222;font-size:15px;}
-h1{font-size:18px;font-weight:600;padding:14px 16px;background:#fff;border-bottom:1px solid #e8e6e0;}
-.tabs{display:flex;background:#fff;border-bottom:1px solid #e8e6e0;position:sticky;top:0;z-index:10;}
-.tab{flex:1;padding:10px 4px;font-size:13px;text-align:center;cursor:pointer;color:#888;border-bottom:2px solid transparent;background:none;border-top:none;border-left:none;border-right:none;}
-.tab.active{color:#222;border-bottom-color:#222;font-weight:500;}
-.page{display:none;padding:16px 0;}.page.active{display:block;}
-.wrap{max-width:640px;margin:0 auto;padding:0 16px;}
-.date-bar{display:flex;align-items:center;gap:8px;margin-bottom:16px;}
-.date-bar input{flex:1;padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;background:#fff;}
-.tbtn{padding:9px 14px;border:1px solid #ddd;border-radius:8px;background:#fff;font-size:13px;cursor:pointer;white-space:nowrap;}
-.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;}
-.scard{background:#fff;border-radius:10px;padding:12px 14px;border:1px solid #e8e6e0;}
-.scard .lbl{font-size:11px;color:#888;margin-bottom:4px;}
-.scard .val{font-size:20px;font-weight:600;}
-.block{background:#fff;border-radius:12px;border:1px solid #e8e6e0;padding:16px;margin-bottom:12px;}
-.block h3{font-size:14px;font-weight:600;margin-bottom:14px;color:#333;}
-.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
-.fld{display:flex;flex-direction:column;gap:4px;}
-.fld label{font-size:12px;color:#666;display:flex;align-items:center;gap:5px;}
-.fld input,.fld select{padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;background:#fff;}
-.add-btn{width:100%;margin-top:10px;padding:10px;border:none;border-radius:8px;background:#222;color:#fff;font-size:14px;cursor:pointer;font-weight:500;}
-.imp-btn{width:100%;padding:12px;border:none;border-radius:8px;background:#1565c0;color:#fff;font-size:15px;cursor:pointer;font-weight:600;margin-bottom:14px;}
-.lblock{background:#fff;border:1px solid #e8e6e0;border-radius:12px;overflow:hidden;margin-bottom:12px;}
-.lrow{display:grid;grid-template-columns:1fr auto auto;font-size:13px;padding:11px 14px;border-top:1px solid #f0ede8;align-items:center;gap:8px;}
-.lrow:first-child{border-top:none;}
-.del{background:none;border:none;cursor:pointer;color:#bbb;font-size:15px;padding:2px 4px;}
-.del:hover{color:#e53935;}
-.empty{padding:28px;text-align:center;font-size:13px;color:#aaa;}
-.tag{display:inline-block;font-size:11px;padding:3px 8px;border-radius:20px;font-weight:500;margin:2px 2px 2px 0;}
-.tag-imp{background:#e8eaf6;color:#3949ab;font-size:10px;}
-.drow{display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-bottom:1px solid #f0ede8;}
-.drow:last-child{border-bottom:none;}
-.no-data{text-align:center;padding:40px;color:#aaa;font-size:14px;}
-.cat-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f0ede8;}
-.cat-item:last-child{border-bottom:none;}
-.cdot{width:11px;height:11px;border-radius:50%;flex-shrink:0;}
-.cname{flex:1;font-size:14px;}
-.cedit,.cdel{background:none;border:none;cursor:pointer;font-size:12px;color:#aaa;padding:4px 8px;}
-.cedit:hover{color:#333;}.cdel:hover{color:#e53935;}
-.color-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px;}
-.cdot-sel{width:24px;height:24px;border-radius:50%;cursor:pointer;border:3px solid transparent;}
-.cdot-sel.on{border-color:#222;}
-.add-row{display:flex;gap:8px;align-items:center;}
-.add-row input{flex:1;padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;}
-.add-row button{padding:9px 14px;border:1px solid #ddd;border-radius:8px;background:#fff;font-size:13px;cursor:pointer;}
-.sec-lbl{font-size:12px;font-weight:600;color:#888;margin:4px 0 8px;}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
-.notice{padding:12px 14px;border-radius:8px;font-size:13px;margin-bottom:14px;background:#e3f2fd;border:1px solid #90caf9;color:#0d47a1;}
-.day-block{background:#fff;border-radius:12px;border:1px solid #e8e6e0;margin-bottom:10px;overflow:hidden;}
-.day-header{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;cursor:pointer;}
-.day-header:hover{background:#fafafa;}
-.day-header .dh-left{font-weight:600;font-size:14px;}
-.day-header .dh-right{display:flex;align-items:center;gap:10px;font-size:13px;}
-.day-detail{display:none;border-top:1px solid #f0ede8;}
-.day-detail.open{display:block;}
-.cf-table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:4px;}
-.cf-table th{background:#f5f4f0;padding:8px 12px;text-align:left;font-weight:500;font-size:12px;color:#666;}
-.cf-table td{padding:8px 12px;border-top:1px solid #f0ede8;}
-.cf-table tr:first-child td{border-top:none;}
-.cf-in{color:#2e7d32;font-weight:500;}
-.cf-out{color:#c62828;font-weight:500;}
-.cf-bal{font-weight:600;}
-.loading-bar{display:none;position:fixed;top:0;left:0;right:0;height:3px;background:#1565c0;z-index:9999;animation:slide 1s infinite;}
-@keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
-.toast{display:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#323232;color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;z-index:9999;white-space:nowrap;}
-.sync-status{font-size:11px;color:#aaa;text-align:right;padding:4px 0 8px;}
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+:root { --bg:#f3ece0; --card:#fffdf9; --soft:#f6f0e5; --line:#dccfba; --main:#7a5236; --text:#2b231c; --text2:#665a4d; --in:#3f6b3c; --out:#9a3f2c; --warn:#fbeed3; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:'Noto Sans TC',sans-serif; font-size:18px; line-height:1.5; color:var(--text); background:var(--bg); font-variant-numeric:tabular-nums; }
+button,input,select { font:inherit; color:inherit; }
+button { cursor:pointer; min-height:46px; padding:8px 16px; border:1px solid var(--line); border-radius:10px; background:var(--card); }
+button.primary { background:var(--main); border-color:var(--main); color:#fff; font-weight:700; }
+button:disabled { opacity:.6; }
+:focus-visible { outline:3px solid #b98a5e; outline-offset:2px; }
+nav { position:fixed; inset:0 auto 0 0; width:210px; padding:22px 12px; background:var(--card); border-right:1px solid var(--line); display:flex; flex-direction:column; gap:4px; }
+nav h1 { font-size:22px; padding:0 14px 16px; }
+nav button { border:0; background:none; text-align:left; font-weight:500; color:var(--text2); }
+nav button.on { background:var(--main); color:#fff; }
+nav .out { margin-top:auto; }
+main { margin-left:210px; padding:28px; max-width:1240px; }
+h2 { font-size:26px; margin-bottom:16px; } h3 { font-size:20px; margin-bottom:10px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; margin-bottom:18px; }
+.bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:16px; }
+.big { font-size:44px; font-weight:700; line-height:1.2; }
+.pos { color:var(--in); } .neg { color:var(--out); } .muted { color:var(--text2); font-size:16px; }
+.row { display:flex; justify-content:space-between; gap:14px; padding:11px 0; border-bottom:1px dashed var(--line); }
+.row > span:last-child { font-weight:700; white-space:nowrap; }
+.row.total { border-top:2px solid var(--text); border-bottom:0; font-weight:700; font-size:20px; margin-bottom:14px; }
+button.row { width:100%; border-width:0 0 1px; border-radius:0; background:none; text-align:left; align-items:center; }
+button.row.card { border-width:1px; border-radius:16px; background:var(--card); padding:18px 22px; }
+.warn { background:var(--warn); }
+.chips { display:flex; flex-wrap:wrap; gap:8px; }
+.chips button.on { background:var(--main); border-color:var(--main); color:#fff; }
+label.f { display:block; margin:16px 0 6px; font-weight:500; }
+input,select { width:100%; min-width:0; min-height:48px; padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+.bar select,.bar input { width:auto; }
+.amt { font-size:28px; font-weight:700; }
+.two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 18px; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font-size:17px; }
+td,th { padding:9px 10px; text-align:right; white-space:nowrap; border-bottom:1px dashed var(--line); }
+td:first-child,th:first-child { text-align:left; position:sticky; left:0; background:var(--card); }
+tr.b td { font-weight:700; border-top:2px solid var(--text); }
+#login { position:fixed; inset:0; background:var(--bg); display:grid; place-items:center; padding:20px; z-index:9; }
+#login form { width:100%; max-width:380px; margin:0; } #login button { width:100%; margin-top:18px; }
+#toast { position:fixed; left:50%; bottom:30px; transform:translateX(-50%); padding:14px 22px; border-radius:12px; background:var(--text); color:#fff; z-index:10; max-width:90vw; }
+[hidden] { display:none !important; }
+@media (max-width:860px) {
+  nav { inset:auto 0 0 0; width:auto; flex-direction:row; overflow-x:auto; padding:8px; border:0; border-top:1px solid var(--line); z-index:5; }
+  nav h1 { display:none; } nav button { white-space:nowrap; padding:8px 13px; } nav .out { margin:0; }
+  main { margin:0; padding:16px 12px 90px; } .card { padding:16px; } .big { font-size:36px; } .row { flex-wrap:nowrap; } .row > :first-child { min-width:0; overflow-wrap:anywhere; } .two { grid-template-columns:minmax(0,1fr); }
+  #toast { bottom:84px; }
+}
 </style>
 </head>
 <body>
-<div class="loading-bar" id="loading-bar"></div>
-<div id="edit-modal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:1000;overflow-y:auto;">
-  <div style="background:#fff;max-width:500px;margin:40px auto;border-radius:16px;padding:24px;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
-      <h3 style="font-size:16px;font-weight:600;">編輯記錄</h3>
-      <button onclick="closeEditModal()" style="background:none;border:none;font-size:20px;cursor:pointer;color:#888;">✕</button>
-    </div>
-    <div id="edit-modal-body"></div>
-    <div style="display:flex;gap:8px;margin-top:20px;">
-      <button onclick="closeEditModal()" style="flex:1;padding:11px;border:1px solid #ddd;border-radius:8px;background:#fff;font-size:14px;cursor:pointer;">取消</button>
-      <button onclick="saveEdit()" style="flex:1;padding:11px;border:none;border-radius:8px;background:#222;color:#fff;font-size:14px;cursor:pointer;font-weight:500;">儲存</button>
-    </div>
-  </div>
+<nav id="nav" aria-label="主選單"></nav>
+<main id="main"></main>
+<div id="login" hidden>
+  <form class="card" id="loginForm">
+    <h2>食悠餐桌記帳</h2>
+    <label class="f" for="pw">密碼</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <p id="loginMsg" class="neg" role="alert"></p>
+    <button class="primary">登入</button>
+  </form>
 </div>
-<div class="toast" id="toast"></div>
-<h1>食悠餐桌 每日收支</h1>
-<div class="wrap">
-<div class="tabs">
-  <button class="tab active" id="tab-entry" onclick="sw('entry')">每日輸入</button>
-  <button class="tab" id="tab-history" onclick="sw('history')">歷史記錄</button>
-  <button class="tab" id="tab-summary" onclick="sw('summary')">月匯總</button>
-  <button class="tab" id="tab-settings" onclick="sw('settings')">類別設定</button>
-  <button class="tab" id="tab-pl" onclick="sw('pl')">損益表</button>
-  <button class="tab" id="tab-search" onclick="sw('search')">查詢</button>
-  <button class="tab" id="tab-payable" onclick="sw('payable')">應付帳款</button>
-</div>
-
-<div class="page active" id="page-entry">
-  <div class="date-bar">
-    <input type="date" id="entry-date">
-    <button class="tbtn" onclick="setToday()">今天</button>
-  </div>
-  <div class="sync-status" id="sync-status">⏳ 載入中...</div>
-  <div class="sgrid">
-    <div class="scard"><div class="lbl">今日收入</div><div class="val" id="ti" style="color:#2e7d32;">$0</div></div>
-    <div class="scard"><div class="lbl">今日支出</div><div class="val" id="te" style="color:#c62828;">$0</div></div>
-    <div class="scard"><div class="lbl">今日結餘</div><div class="val" id="tp">$0</div></div>
-  </div>
-  <div class="block">
-    <h3>收入登錄</h3>
-    <div id="pay-inputs"></div>
-    <div class="row2">
-      <div class="fld"><label>收入類型</label>
-        <select id="in-type">
-          <option value="operating">營業收入</option>
-          <option value="nonoperating">業外收入</option>
-        </select>
-      </div>
-      <div class="fld"><label>備註</label><input type="text" id="in-note" placeholder="選填"></div>
-    </div>
-    <button class="add-btn" onclick="addIncome()">＋ 新增收入</button>
-  </div>
-  <div class="block">
-    <h3>支出登錄</h3>
-    <div class="row2">
-      <div class="fld"><label>類別</label><select id="exp-cat"></select></div>
-      <div class="fld"><label>金額</label><input type="number" id="exp-amount" placeholder="0" min="0"></div>
-    </div>
-    <div class="row2" style="margin-top:0;">
-      <div class="fld"><label>費用歸屬月</label><input type="month" id="exp-accrual" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;background:#fff;"></div>
-      <div class="fld"><label>說明</label><input type="text" id="exp-note" placeholder="選填"></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;margin-top:8px;margin-bottom:2px;">
-      <input type="checkbox" id="exp-noncash" style="width:16px;height:16px;cursor:pointer;">
-      <label for="exp-noncash" style="font-size:13px;color:#666;cursor:pointer;">非現金支出（如攤提，不計入現金流）</label>
-    </div>
-    <button class="add-btn" onclick="addExpense()">＋ 新增支出</button>
-  </div>
-  <div class="block">
-    <h3>行動支付入帳</h3>
-    <p style="font-size:12px;color:#888;margin-bottom:12px;">記錄 Line Pay、街口、悠遊卡實際撥款入銀行的日期與金額（與當日營業收入分開）</p>
-    <div class="row2">
-      <div class="fld"><label>支付平台</label>
-        <select id="settle-cat">
-          <option value="linepay">Line Pay</option>
-          <option value="jkopay">街口支付</option>
-          <option value="easycard">悠遊卡</option>
-        </select>
-      </div>
-      <div class="fld"><label>入帳金額</label>
-        <input type="number" id="settle-amount" placeholder="0" min="0">
-      </div>
-    </div>
-    <div class="fld" style="margin-bottom:0"><label>備註</label>
-      <input type="text" id="settle-note" placeholder="例：扣手續費後實收">
-    </div>
-    <button class="add-btn" style="background:#1565c0;" onclick="addSettle()">＋ 新增入帳記錄</button>
-  </div>
-  <div class="block">
-    <h3>存入銀行</h3>
-    <p style="font-size:12px;color:#888;margin-bottom:12px;">記錄當日將現金或收款存入銀行帳戶的金額</p>
-    <div class="row2">
-      <div class="fld"><label>存款類型</label>
-        <select id="deposit-type">
-          <option value="cash">現金存入</option>
-          <option value="transfer_in">匯款收入（租金／客戶）</option>
-          <option value="transfer_out">匯款支出</option>
-        </select>
-      </div>
-      <div class="fld"><label>金額</label>
-        <input type="number" id="deposit-amount" placeholder="0" min="0">
-      </div>
-    </div>
-    <div class="fld" style="margin-bottom:0"><label>備註</label>
-      <input type="text" id="deposit-note" placeholder="例：存入現金、租客匯款...">
-    </div>
-    <button class="add-btn" style="background:#5c6bc0;" onclick="addDeposit()">＋ 新增銀行記錄</button>
-  </div>
-  <div class="sec-lbl">今日明細</div>
-  <div class="lblock"><div id="today-list"><div class="empty">尚無記錄</div></div></div>
-</div>
-
-<div class="page" id="page-history">
-  <div class="date-bar" style="margin-bottom:12px;"><input type="month" id="history-month" style="flex:1;padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;"></div>
-  <div id="history-list"><div class="no-data">選擇月份查看記錄</div></div>
-</div>
-
-<div class="page" id="page-summary">
-  <div class="date-bar" style="margin-bottom:8px;"><input type="month" id="summary-month" style="flex:1;padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;"></div>
-  <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:12px;">
-    <div class="fld" style="margin-bottom:0;">
-      <label style="font-size:12px;color:#666;">期初現金</label>
-      <input type="number" id="opening-cash" placeholder="0" min="0" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;background:#fff;" oninput="updateOpeningTotal()">
-    </div>
-    <div class="fld" style="margin-bottom:0;">
-      <label style="font-size:12px;color:#666;">期初銀行餘額</label>
-      <input type="number" id="opening-bank" placeholder="0" min="0" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;background:#fff;" oninput="updateOpeningTotal()">
-    </div>
-    <div style="display:flex;align-items:flex-end;gap:6px;">
-      <button onclick="saveSettings()" style="padding:9px 14px;border:1px solid #5c6bc0;border-radius:8px;background:#fff;color:#5c6bc0;font-size:13px;cursor:pointer;white-space:nowrap;">儲存</button>
-      <button onclick="renderSummary()" style="padding:9px 14px;border:1px solid #ddd;border-radius:8px;background:#fff;font-size:13px;cursor:pointer;white-space:nowrap;">計算</button>
-    </div>
-  </div>
-  <div style="font-size:13px;color:#666;margin-bottom:12px;">期初可用餘額：<b id="opening-total" style="color:#1565c0;">$0</b></div>
-  <div id="summary-content"><div class="no-data">選擇月份查看匯總</div></div>
-</div>
-
-<div class="page" id="page-pl">
-  <div class="date-bar" style="margin-bottom:12px;">
-    <select id="pl-year" style="flex:1;padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;background:#fff;"></select>
-    <button onclick="renderPL()" style="padding:9px 14px;border:1px solid #ddd;border-radius:8px;background:#fff;font-size:13px;cursor:pointer;white-space:nowrap;">計算</button>
-  </div>
-  <div id="pl-content"><div class="no-data">選擇年份查看損益表</div></div>
-</div>
-
-<div class="page" id="page-search">
-  <div class="block" style="margin-bottom:12px;">
-    <h3 style="margin-bottom:14px;">查詢條件</h3>
-
-    <div style="display:flex;gap:8px;margin-bottom:10px;">
-      <button id="sq-tab-month" onclick="switchSearchTab('month')" style="flex:1;padding:8px;border:1px solid #222;border-radius:8px;background:#222;color:#fff;font-size:13px;cursor:pointer;font-weight:500;">月份查詢</button>
-      <button id="sq-tab-range" onclick="switchSearchTab('range')" style="flex:1;padding:8px;border:1px solid #ddd;border-radius:8px;background:#fff;color:#888;font-size:13px;cursor:pointer;">日期範圍查詢</button>
-    </div>
-
-    <div id="sq-month-panel">
-      <div class="fld" style="margin-bottom:10px;">
-        <label>月份</label>
-        <input type="month" id="sq-month" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;background:#fff;">
-      </div>
-    </div>
-
-    <div id="sq-range-panel" style="display:none;">
-      <div class="row2" style="margin-bottom:10px;">
-        <div class="fld"><label>開始日期</label><input type="date" id="sq-start" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;background:#fff;width:100%;"></div>
-        <div class="fld"><label>結束日期</label><input type="date" id="sq-end" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;background:#fff;width:100%;"></div>
-      </div>
-    </div>
-
-    <div class="row2" style="margin-bottom:10px;">
-      <div class="fld">
-        <label>類型</label>
-        <select id="sq-type" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;">
-          <option value="all">全部</option>
-          <option value="income">收入</option>
-          <option value="expense">支出</option>
-          <option value="settle">行動支付入帳</option>
-          <option value="deposit">銀行存款</option>
-        </select>
-      </div>
-      <div class="fld">
-        <label>類別</label>
-        <select id="sq-cat" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;">
-          <option value="all">全部類別</option>
-        </select>
-      </div>
-    </div>
-
-    <button class="add-btn" onclick="runSearch()">🔍 查詢</button>
-  </div>
-
-  <div id="search-result"></div>
-</div>
-
-<div class="page" id="page-payable">
-  <!-- 月份統計 -->
-  <div class="block" style="margin-bottom:12px;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <h3 style="margin-bottom:0;">每月廠商統計</h3>
-      <input type="month" id="payable-stat-month" style="padding:7px 10px;border:1px solid #ddd;border-radius:8px;font-size:13px;background:#fff;" onchange="renderPayableStat()">
-    </div>
-    <div id="payable-stat"><div class="empty" style="padding:12px;">請選擇月份</div></div>
-  </div>
-
-  <!-- 新增應付帳款 -->
-  <div class="block" style="margin-bottom:12px;">
-    <h3 style="margin-bottom:14px;">新增應付帳款</h3>
-    <div class="row2">
-      <div class="fld"><label>收貨日期</label><input type="date" id="pay-date" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;background:#fff;width:100%;"></div>
-      <div class="fld"><label>廠商名稱</label><input type="text" id="pay-vendor" placeholder="例：美食家、傑盟" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;"></div>
-    </div>
-    <div class="row2">
-      <div class="fld"><label>費用類別</label><select id="pay-cat" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;"></select></div>
-      <div class="fld"><label>金額</label><input type="number" id="pay-amount" placeholder="0" min="0" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;"></div>
-    </div>
-    <div class="row2">
-      <div class="fld"><label>預計付款日</label><input type="date" id="pay-due" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;background:#fff;width:100%;"></div>
-      <div class="fld"><label>備註</label><input type="text" id="pay-note" placeholder="選填"></div>
-    </div>
-    <button class="add-btn" onclick="addPayable()">＋ 新增應付帳款</button>
-  </div>
-
-  <!-- 篩選 -->
-  <div style="display:flex;gap:8px;margin-bottom:12px;">
-    <button id="pf-unpaid" onclick="filterPayable('unpaid')" style="flex:1;padding:8px;border:1px solid #c62828;border-radius:8px;background:#c62828;color:#fff;font-size:13px;cursor:pointer;font-weight:500;">未結清</button>
-    <button id="pf-all" onclick="filterPayable('all')" style="flex:1;padding:8px;border:1px solid #ddd;border-radius:8px;background:#fff;color:#888;font-size:13px;cursor:pointer;">全部</button>
-  </div>
-
-  <!-- 統計 -->
-  <div id="payable-summary" style="margin-bottom:12px;"></div>
-
-  <!-- 清單 -->
-  <div id="payable-list"><div class="no-data">載入中...</div></div>
-</div>
-
-<!-- 編輯應付帳款 Modal -->
-<div id="edit-payable-modal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:1000;overflow-y:auto;">
-  <div style="background:#fff;max-width:480px;margin:40px auto;border-radius:16px;padding:24px;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-      <h3 style="font-size:16px;font-weight:600;">修改應付帳款</h3>
-      <button onclick="closeEditPayable()" style="background:none;border:none;font-size:20px;cursor:pointer;color:#888;">✕</button>
-    </div>
-    <div id="edit-payable-body"></div>
-    <div style="display:flex;gap:8px;margin-top:20px;">
-      <button onclick="closeEditPayable()" style="flex:1;padding:11px;border:1px solid #ddd;border-radius:8px;background:#fff;font-size:14px;cursor:pointer;">取消</button>
-      <button onclick="saveEditPayable()" style="flex:1;padding:11px;border:none;border-radius:8px;background:#222;color:#fff;font-size:14px;cursor:pointer;font-weight:500;">儲存</button>
-    </div>
-  </div>
-</div>
-
-<!-- 結清 Modal -->
-<div id="pay-modal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:1000;overflow-y:auto;">
-  <div style="background:#fff;max-width:480px;margin:40px auto;border-radius:16px;padding:24px;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-      <h3 style="font-size:16px;font-weight:600;">確認結清付款</h3>
-      <button onclick="closePayModal()" style="background:none;border:none;font-size:20px;cursor:pointer;color:#888;">✕</button>
-    </div>
-    <div id="pay-modal-body"></div>
-    <div style="display:flex;gap:8px;margin-top:20px;">
-      <button onclick="closePayModal()" style="flex:1;padding:11px;border:1px solid #ddd;border-radius:8px;background:#fff;font-size:14px;cursor:pointer;">取消</button>
-      <button onclick="confirmPay()" style="flex:1;padding:11px;border:none;border-radius:8px;background:#2e7d32;color:#fff;font-size:14px;cursor:pointer;font-weight:500;">確認付款</button>
-    </div>
-  </div>
-</div>
-
-<div class="page" id="page-settings">
-  <div class="notice" id="imp-notice">📦 已內嵌 1～3月歷史資料（206筆），點下方按鈕匯入。</div>
-  <button class="imp-btn" id="imp-btn" onclick="importHistorical()">📥 匯入 1～3月 歷史資料</button>
-  <div class="block" style="margin-bottom:12px;">
-    <h3>收入支付方式</h3>
-    <div id="pay-cat-list"></div>
-    <div class="sec-lbl" style="margin-top:14px;">選擇顏色</div>
-    <div class="color-row" id="pay-color-row"></div>
-    <div class="add-row">
-      <input type="text" id="new-pay-name" placeholder="新增支付方式">
-      <button onclick="addPayCat()">新增</button>
-    </div>
-  </div>
-  <div class="block">
-    <h3>支出類別</h3>
-    <div id="exp-cat-list"></div>
-    <div class="sec-lbl" style="margin-top:14px;">選擇顏色</div>
-    <div class="color-row" id="exp-color-row"></div>
-    <div class="add-row">
-      <input type="text" id="new-exp-name" placeholder="新增支出類別">
-      <button onclick="addExpCat()">新增</button>
-    </div>
-  </div>
-</div>
-</div>
-
-<!-- 歷史資料用 JSON 格式存在 textarea，避免 JS 字面量解析問題 -->
-<textarea id="historical-json" style="display:none">[{"id":"imp_2026-01-02_inc","date":"2026-01-02","type":"income","pays":{"cash":9615,"linepay":2877,"jkopay":1405,"easycard":765},"note":"[匯入] 營業額14662"},{"id":"imp_2026-01-02_exp_食材進貨","date":"2026-01-02","type":"expense","cat":"food","amount":600,"note":"[匯入] 食材進貨"},{"id":"imp_2026-01-02_exp_其他支出","date":"2026-01-02","type":"expense","cat":"misc","amount":975,"note":"[匯入] 其他支出 11410勞退金2176 電子鍋分期1156 音樂月租231"},{"id":"imp_2026-01-02_exp_勞健保勞退","date":"2026-01-02","type":"expense","cat":"staff","amount":2176,"note":"[匯入] 勞健保勞退"},{"id":"imp_2026-01-02_exp_電話網路","date":"2026-01-02","type":"expense","cat":"fixed","amount":231,"note":"[匯入] 電話網路"},{"id":"imp_2026-01-03_exp_電話網路","date":"2026-01-03","type":"expense","cat":"fixed","amount":202,"note":"[匯入] 電話網路"},{"id":"imp_2026-01-05_inc","date":"2026-01-05","type":"income","pays":{"cash":12650,"linepay":5625,"jkopay":3425,"easycard":1980},"note":"[匯入] 營業額23680"},{"id":"imp_2026-01-05_exp_食材進貨","date":"2026-01-05","type":"expense","cat":"food","amount":8290,"note":"[匯入] 食材進貨"},{"id":"imp_2026-01-05_exp_其他支出","date":"2026-01-05","type":"expense","cat":"misc","amount":480,"note":"[匯入] 其他支出 11412員工薪資118515 高麗菜一批3167 桌邊掃碼貼紙印刷370"},{"id":"imp_2026-01-06_inc","date":"2026-01-06","type":"income","pays":{"cash":15055,"linepay":4991,"jkopay":2555,"easycard":1030},"note":"[匯入] 營業額23631"},{"id":"imp_2026-01-06_exp_食材進貨","date":"2026-01-06","type":"expense","cat":"food","amount":8190,"note":"[匯入] 食材進貨"},{"id":"imp_2026-01-06_exp_其他支出","date":"2026-01-06","type":"expense","cat":"misc","amount":1260,"note":"[匯入] 其他支出"},{"id":"imp_2026-01-06_exp_瓦斯","date":"2026-01-06","type":"expense","cat":"fixed","amount":1200,"note":"[匯入] 瓦斯"},{"id":"imp_2026-01-07_inc","date":"2026-01-07","type":"income","pays":{"cash":14505,"linepay":3540,"jkopay":1965,"easycard":790},"note":"[匯入] 營業額20800"},{"id":"imp_2026-01-07_exp_食材進貨","date":"2026-01-07","type":"expense","cat":"food","amount":6950,"note":"[匯入] 食材進貨"},{"id":"imp_2026-01-07_exp_電費","date":"2026-01-07","type":"expense","cat":"fixed","amount":9704,"note":"[匯入] 電費"},{"id":"imp_2026-01-07_exp_電話網路","date":"2026-01-07","type":"expense","cat":"fixed","amount":999,"note":"[匯入] 電話網路"},{"id":"imp_2026-01-08_inc","date":"2026-01-08","type":"income","pays":{"cash":10544,"linepay":2950,"jkopay":1295,"easycard":1495},"note":"[匯入] 營業額16284"},{"id":"imp_2026-01-08_exp_食材進貨","date":"2026-01-08","type":"expense","cat":"food","amount":11972,"note":"[匯入] 食材進貨"},{"id":"imp_2026-01-08_exp_其他支出","date":"2026-01-08","type":"expense","cat":"misc","amount":56,"note":"[匯入] 其他支出"},{"id":"imp_2026-01-09_inc","date":"2026-01-09","type":"income","pays":{"cash":12557,"linepay":7295,"jkopay":890,"easycard":495},"note":"[匯入] 營業額21237"},{"id":"imp_2026-01-09_exp_食材進貨","date":"2026-01-09","type":"expense","cat":"food","amount":1373,"note":"[匯入] 食材進貨"},{"id":"imp_2026-01-09_exp_進貨匯款","date":"2026-01-09","type":"expense","cat":"food","amount":6600,"note":"[匯入] 進貨匯款"},{"id":"imp_2026-01-12_inc","date":"2026-01-12","type":"income","pays":{"cash":10856,"linepay":10736,"jkopay":2075,"easycard":1295},"note":"[匯入] 營業額24962"},{"id":"imp_2026-01-12_exp_食材進貨","date":"2026-01-12","type":"expense","cat":"food","amount":1561,"note":"[匯入] 食材進貨"},{"id":"imp_2026-01-12_exp_其他支出","date":"2026-01-12","type":"expense","cat":"misc","amount":366,"note":"[匯入] 其他支出 標籤貼紙機6500"},{"id":"imp_2026-01-13_inc","date":"2026-01-13","type":"income","pays":{"cash":11870,"linepay":12245,"jkopay":1930,"easycard":1345},"note":"[匯入] 營業額27390"},{"id":"imp_2026-01-13_exp_食材進貨","date":"2026-01-13","type":"expense","cat":"food","amount":9245,"note":"[匯入] 食材進貨"},{"id":"imp_2026-01-13_exp_其他支出","date":"2026-01-13","type":"expense","cat":"misc","amount":490,"note":"[匯入] 其他支出 12月份聚餐餐費10431 營業稅5040"},{"id":"imp_2026-01-13_exp_非常態性支出","date":"2026-01-13","type":"expense","cat":"misc","amount":10431,"note":"[匯入] 非常態性支出"},{"id":"imp_2026-01-14_inc","date":"2026-01-14","type":"income","pays":{"cash":19070,"linepay":8915,"jkopay":1380,"easycard":310},"note":"[匯入] 營業額29675"},{"id":"imp_2026-01-14_exp_食材進貨","date":"2026-01-14","type":"expense","cat":"food","amount":19660,"note":"[匯入] 食材進貨"},{"id":"imp_2026-01-14_exp_其他支出","date":"2026-01-14","type":"expense","cat":"misc","amount":1366,"note":"[匯入] 其他支出"},{"id":"imp_2026-01-14_exp_瓦斯","date":"2026-01-14","type":"expense","cat":"fixed","amount":1200,"note":"[匯入] 瓦斯"},{"id":"imp_2026-01-15_inc","date":"2026-01-15","type":"income","pays":{"cash":7770,"linepay":12801,"jkopay":465,"easycard":530},"note":"[匯入] 營業額21566"},{"id":"imp_2026-01-15_exp_食材進貨","date":"2026-01-15","type":"expense","cat":"food","amount":4212,"note":"[匯入] 食材進貨"},{"id":"imp_2026-01-15_exp_其他支出","date":"2026-01-15","type":"expense","cat":"misc","amount":80,"note":"[匯入] 其他支出 健保費3654"},{"id":"imp_2026-01-15_exp_勞健保勞退","date":"2026-01-15","type":"expense","cat":"staff","amount":3654,"note":"[匯入] 勞健保勞退"},{"id":"imp_2026-01-16_inc","date":"2026-01-16","type":"income","pays":{"cash":13685,"linepay":10495,"jkopay":150,"easycard":335},"note":"[匯入] 營業額24665"},{"id":"imp_2026-01-16_exp_食材進貨","date":"2026-01-16","type":"expense","cat":"food","amount":11229,"note":"[匯入] 食材進貨"},{"id":"imp_2026-01-16_exp_其他支出","date":"2026-01-16","type":"expense","cat":"misc","amount":1180,"note":"[匯入] 其他支出 +攤位租金12000"},{"id":"imp_2026-01-19_inc","date":"2026-01-19","type":"income","pays":{"cash":8781,"linepay":16636,"jkopay":1052,"easycard":1185},"note":"[匯入] 營業額27654"},{"id":"imp_2026-01-19_exp_食材進貨","date":"2026-01-19","type":"expense","cat":"food","amount":609,"note":"[匯入] 食材進貨"},{"id":"imp_2026-01-19_exp_其他支出","date":"2026-01-19","type":"expense","cat":"misc","amount":337,"note":"[匯入] 其他支出 美食家月結24475＋匯費15 11412市話費1290"},{"id":"imp_2026-01-19_exp_電話網路","date":"2026-01-19","type":"expense","cat":"fixed","amount":1290,"note":"[匯入] 電話網路"},{"id":"imp_2026-01-20_inc","date":"2026-01-20","type":"income","pays":{"cash":17009,"linepay":7075,"jkopay":1650,"easycard":1725},"note":"[匯入] 營業額27459"},{"id":"imp_2026-01-20_exp_食材進貨","date":"2026-01-20","type":"expense","cat":"food","amount":9815,"note":"[匯入] 食材進貨"},{"id":"imp_2026-01-20_exp_其他支出","date":"2026-01-20","type":"expense","cat":"misc","amount":1400,"note":"[匯入] 其他支出 高麗菜一批2435"},{"id":"imp_2026-01-20_exp_瓦斯","date":"2026-01-20","type":"expense","cat":"fixed","amount":1200,"note":"[匯入] 瓦斯"},{"id":"imp_2026-01-21_inc","date":"2026-01-21","type":"income","pays":{"cash":15857,"linepay":7905,"jkopay":770,"easycard":985},"note":"[匯入] 營業額25517"},{"id":"imp_2026-01-21_exp_食材進貨","date":"2026-01-21","type":"expense","cat":"food","amount":20268,"note":"[匯入] 食材進貨"},{"id":"imp_2026-01-21_exp_其他支出","date":"2026-01-21","type":"expense","cat":"misc","amount":346,"note":"[匯入] 其他支出"},{"id":"imp_2026-01-22_inc","date":"2026-01-22","type":"income","pays":{"cash":12620,"linepay":15240,"jkopay":1655,"easycard":335},"note":"[匯入] 營業額29850"},{"id":"imp_2026-01-22_exp_食材進貨","date":"2026-01-22","type":"expense","cat":"food","amount":8300,"note":"[匯入] 食材進貨"},{"id":"imp_2026-01-22_exp_其他支出","date":"2026-01-22","type":"expense","cat":"misc","amount":120,"note":"[匯入] 其他支出"},{"id":"imp_2026-01-23_inc","date":"2026-01-23","type":"income","pays":{"cash":15875,"linepay":6750,"jkopay":400,"easycard":795},"note":"[匯入] 營業額23820"},{"id":"imp_2026-01-23_exp_食材進貨","date":"2026-01-23","type":"expense","cat":"food","amount":2000,"note":"[匯入] 食材進貨"},{"id":"imp_2026-01-23_exp_其他支出","date":"2026-01-23","type":"expense","cat":"misc","amount":396,"note":"[匯入] 其他支出"},{"id":"imp_2026-01-26_inc","date":"2026-01-26","type":"income","pays":{"cash":19345,"linepay":11010,"jkopay":3820,"easycard":150},"note":"[匯入] 營業額34325"},{"id":"imp_2026-01-26_exp_食材進貨","date":"2026-01-26","type":"expense","cat":"food","amount":11585,"note":"[匯入] 食材進貨"},{"id":"imp_2026-01-26_exp_進貨匯款","date":"2026-01-26","type":"expense","cat":"food","amount":2240,"note":"[匯入] 進貨匯款"},{"id":"imp_2026-01-26_exp_其他支出","date":"2026-01-26","type":"expense","cat":"misc","amount":240,"note":"[匯入] 其他支出 便當盒貼紙2240＋運費20"},{"id":"imp_2026-01-27_inc","date":"2026-01-27","type":"income","pays":{"cash":15710,"linepay":8305,"jkopay":7460,"easycard":510},"note":"[匯入] 營業額31985"},{"id":"imp_2026-01-27_exp_食材進貨","date":"2026-01-27","type":"expense","cat":"food","amount":7600,"note":"[匯入] 食材進貨"},{"id":"imp_2026-01-27_exp_其他支出","date":"2026-01-27","type":"expense","cat":"misc","amount":499,"note":"[匯入] 其他支出"},{"id":"imp_2026-01-28_inc","date":"2026-01-28","type":"income","pays":{"cash":14606,"linepay":11275,"jkopay":2695,"easycard":150},"note":"[匯入] 營業額28726"},{"id":"imp_2026-01-28_exp_食材進貨","date":"2026-01-28","type":"expense","cat":"food","amount":15271,"note":"[匯入] 食材進貨"},{"id":"imp_2026-01-28_exp_其他支出","date":"2026-01-28","type":"expense","cat":"misc","amount":1530,"note":"[匯入] 其他支出 偉良11.12月雞蛋15260＋手續費15"},{"id":"imp_2026-01-28_exp_瓦斯","date":"2026-01-28","type":"expense","cat":"fixed","amount":1200,"note":"[匯入] 瓦斯"},{"id":"imp_2026-01-29_inc","date":"2026-01-29","type":"income","pays":{"cash":15520,"linepay":15425,"jkopay":770,"easycard":755},"note":"[匯入] 營業額32470"},{"id":"imp_2026-01-29_exp_食材進貨","date":"2026-01-29","type":"expense","cat":"food","amount":12500,"note":"[匯入] 食材進貨"},{"id":"imp_2026-01-29_exp_其他支出","date":"2026-01-29","type":"expense","cat":"misc","amount":997,"note":"[匯入] 其他支出"},{"id":"imp_2026-01-30_inc","date":"2026-01-30","type":"income","pays":{"cash":9520,"linepay":12600,"jkopay":1175,"easycard":730},"note":"[匯入] 營業額24025"},{"id":"imp_2026-01-30_exp_食材進貨","date":"2026-01-30","type":"expense","cat":"food","amount":5668,"note":"[匯入] 食材進貨"},{"id":"imp_2026-01-30_exp_其他支出","date":"2026-01-30","type":"expense","cat":"misc","amount":276,"note":"[匯入] 其他支出 11411勞保費5093 勞保滯納金40 11501中興保全1805"},{"id":"imp_2026-01-30_exp_勞健保勞退","date":"2026-01-30","type":"expense","cat":"staff","amount":5133,"note":"[匯入] 勞健保勞退"},{"id":"imp_2026-02-01_exp_進貨匯款","date":"2026-02-01","type":"expense","cat":"food","amount":6600,"note":"[匯入] 進貨匯款"},{"id":"imp_2026-02-02_inc","date":"2026-02-02","type":"income","pays":{"cash":9815,"linepay":11610,"jkopay":1195,"easycard":215},"note":"[匯入] 營業額22835"},{"id":"imp_2026-02-02_exp_食材進貨","date":"2026-02-02","type":"expense","cat":"food","amount":4320,"note":"[匯入] 食材進貨"},{"id":"imp_2026-02-02_exp_其他支出","date":"2026-02-02","type":"expense","cat":"misc","amount":180,"note":"[匯入] 其他支出"},{"id":"imp_2026-02-03_inc","date":"2026-02-03","type":"income","pays":{"cash":15715,"linepay":11130,"jkopay":790,"easycard":800},"note":"[匯入] 營業額28435"},{"id":"imp_2026-02-03_exp_食材進貨","date":"2026-02-03","type":"expense","cat":"food","amount":9962,"note":"[匯入] 食材進貨"},{"id":"imp_2026-02-03_exp_其他支出","date":"2026-02-03","type":"expense","cat":"misc","amount":700,"note":"[匯入] 其他支出"},{"id":"imp_2026-02-04_inc","date":"2026-02-04","type":"income","pays":{"cash":16975,"linepay":7515,"jkopay":300,"easycard":595},"note":"[匯入] 營業額25385"},{"id":"imp_2026-02-04_exp_食材進貨","date":"2026-02-04","type":"expense","cat":"food","amount":8500,"note":"[匯入] 食材進貨"},{"id":"imp_2026-02-04_exp_其他支出","date":"2026-02-04","type":"expense","cat":"misc","amount":1389,"note":"[匯入] 其他支出 高麗菜一批3049"},{"id":"imp_2026-02-04_exp_瓦斯","date":"2026-02-04","type":"expense","cat":"fixed","amount":1200,"note":"[匯入] 瓦斯"},{"id":"imp_2026-02-05_inc","date":"2026-02-05","type":"income","pays":{"cash":7776,"linepay":11165,"jkopay":1305,"easycard":1130},"note":"[匯入] 營業額21376"},{"id":"imp_2026-02-05_exp_食材進貨","date":"2026-02-05","type":"expense","cat":"food","amount":14068,"note":"[匯入] 食材進貨"},{"id":"imp_2026-02-05_exp_其他支出","date":"2026-02-05","type":"expense","cat":"misc","amount":960,"note":"[匯入] 其他支出 11501員工薪資118558 多匯騏紘749 音樂月租231 高壓水槍6057"},{"id":"imp_2026-02-05_exp_電話網路","date":"2026-02-05","type":"expense","cat":"fixed","amount":231,"note":"[匯入] 電話網路"},{"id":"imp_2026-02-05_exp_非常態性支出","date":"2026-02-05","type":"expense","cat":"misc","amount":600,"note":"[匯入] 非常態性支出"},{"id":"imp_2026-02-06_inc","date":"2026-02-06","type":"income","pays":{"cash":7670,"linepay":4270,"jkopay":590,"easycard":90},"note":"[匯入] 營業額12620"},{"id":"imp_2026-02-09_inc","date":"2026-02-09","type":"income","pays":{"cash":20835,"linepay":7235,"jkopay":1770,"easycard":1560},"note":"[匯入] 營業額31400"},{"id":"imp_2026-02-09_exp_食材進貨","date":"2026-02-09","type":"expense","cat":"food","amount":5960,"note":"[匯入] 食材進貨"},{"id":"imp_2026-02-09_exp_其他支出","date":"2026-02-09","type":"expense","cat":"misc","amount":369,"note":"[匯入] 其他支出 店機月租199"},{"id":"imp_2026-02-09_exp_電話網路","date":"2026-02-09","type":"expense","cat":"fixed","amount":199,"note":"[匯入] 電話網路"},{"id":"imp_2026-02-10_inc","date":"2026-02-10","type":"income","pays":{"cash":13871,"linepay":8845,"jkopay":465,"easycard":615},"note":"[匯入] 營業額23796"},{"id":"imp_2026-02-10_exp_食材進貨","date":"2026-02-10","type":"expense","cat":"food","amount":9450,"note":"[匯入] 食材進貨"},{"id":"imp_2026-02-10_exp_其他支出","date":"2026-02-10","type":"expense","cat":"misc","amount":220,"note":"[匯入] 其他支出 11411勞退2147 11501網路費999"},{"id":"imp_2026-02-10_exp_勞健保勞退","date":"2026-02-10","type":"expense","cat":"staff","amount":2147,"note":"[匯入] 勞健保勞退"},{"id":"imp_2026-02-10_exp_電話網路","date":"2026-02-10","type":"expense","cat":"fixed","amount":999,"note":"[匯入] 電話網路"},{"id":"imp_2026-02-11_inc","date":"2026-02-11","type":"income","pays":{"cash":15640,"linepay":8456,"jkopay":505,"easycard":670},"note":"[匯入] 營業額25271"},{"id":"imp_2026-02-11_exp_食材進貨","date":"2026-02-11","type":"expense","cat":"food","amount":3830,"note":"[匯入] 食材進貨"},{"id":"imp_2026-02-11_exp_其他支出","date":"2026-02-11","type":"expense","cat":"misc","amount":2190,"note":"[匯入] 其他支出"},{"id":"imp_2026-02-12_inc","date":"2026-02-12","type":"income","pays":{"cash":9045,"linepay":8710,"jkopay":2490,"easycard":1165},"note":"[匯入] 營業額21410"},{"id":"imp_2026-02-12_exp_食材進貨","date":"2026-02-12","type":"expense","cat":"food","amount":2279,"note":"[匯入] 食材進貨"},{"id":"imp_2026-02-12_exp_其他支出","date":"2026-02-12","type":"expense","cat":"misc","amount":6164,"note":"[匯入] 其他支出"},{"id":"imp_2026-02-13_exp_電費","date":"2026-02-13","type":"expense","cat":"fixed","amount":6381,"note":"[匯入] 電費"},{"id":"imp_2026-02-23_inc","date":"2026-02-23","type":"income","pays":{"cash":6670,"linepay":9540,"jkopay":1380,"easycard":480},"note":"[匯入] 營業額18070"},{"id":"imp_2026-02-23_exp_食材進貨","date":"2026-02-23","type":"expense","cat":"food","amount":12028,"note":"[匯入] 食材進貨"},{"id":"imp_2026-02-23_exp_其他支出","date":"2026-02-23","type":"expense","cat":"misc","amount":4285,"note":"[匯入] 其他支出 高麗菜一批1834 美食家月結20765＋手續費15"},{"id":"imp_2026-02-23_exp_瓦斯","date":"2026-02-23","type":"expense","cat":"fixed","amount":1200,"note":"[匯入] 瓦斯"},{"id":"imp_2026-02-24_inc","date":"2026-02-24","type":"income","pays":{"cash":12120,"linepay":4990,"jkopay":460,"easycard":325},"note":"[匯入] 營業額17895"},{"id":"imp_2026-02-24_exp_食材進貨","date":"2026-02-24","type":"expense","cat":"food","amount":1665,"note":"[匯入] 食材進貨"},{"id":"imp_2026-02-24_exp_其他支出","date":"2026-02-24","type":"expense","cat":"misc","amount":926,"note":"[匯入] 其他支出"},{"id":"imp_2026-02-25_exp_其他支出","date":"2026-02-25","type":"expense","cat":"misc","amount":5200,"note":"[匯入] 其他支出 市話話費1347"},{"id":"imp_2026-02-25_exp_電話網路","date":"2026-02-25","type":"expense","cat":"fixed","amount":1347,"note":"[匯入] 電話網路"},{"id":"imp_2026-02-27_exp_食材進貨","date":"2026-02-27","type":"expense","cat":"food","amount":3348,"note":"[匯入] 食材進貨"},{"id":"imp_2026-02-28_exp_食材進貨","date":"2026-02-28","type":"expense","cat":"food","amount":3000,"note":"[匯入] 食材進貨"},{"id":"imp_2026-03-02_inc","date":"2026-03-02","type":"income","pays":{"cash":13755,"linepay":8994,"jkopay":1255,"easycard":1645},"note":"[匯入] 營業額25649"},{"id":"imp_2026-03-02_exp_食材進貨","date":"2026-03-02","type":"expense","cat":"food","amount":6855,"note":"[匯入] 食材進貨"},{"id":"imp_2026-03-02_exp_其他支出","date":"2026-03-02","type":"expense","cat":"misc","amount":338,"note":"[匯入] 其他支出"},{"id":"imp_2026-03-03_inc","date":"2026-03-03","type":"income","pays":{"cash":7620,"linepay":13633,"jkopay":915,"easycard":1935},"note":"[匯入] 營業額24103"},{"id":"imp_2026-03-03_exp_食材進貨","date":"2026-03-03","type":"expense","cat":"food","amount":5977,"note":"[匯入] 食材進貨"},{"id":"imp_2026-03-03_exp_其他支出","date":"2026-03-03","type":"expense","cat":"misc","amount":4015,"note":"[匯入] 其他支出 高麗菜一批1771"},{"id":"imp_2026-03-03_exp_瓦斯","date":"2026-03-03","type":"expense","cat":"fixed","amount":1200,"note":"[匯入] 瓦斯"},{"id":"imp_2026-03-03_exp_非常態性支出","date":"2026-03-03","type":"expense","cat":"misc","amount":2000,"note":"[匯入] 非常態性支出"},{"id":"imp_2026-03-04_inc","date":"2026-03-04","type":"income","pays":{"cash":9695,"linepay":8030,"jkopay":765,"easycard":2185},"note":"[匯入] 營業額20675"},{"id":"imp_2026-03-04_exp_食材進貨","date":"2026-03-04","type":"expense","cat":"food","amount":5400,"note":"[匯入] 食材進貨"},{"id":"imp_2026-03-04_exp_進貨匯款","date":"2026-03-04","type":"expense","cat":"food","amount":22080,"note":"[匯入] 進貨匯款"},{"id":"imp_2026-03-04_exp_其他支出","date":"2026-03-04","type":"expense","cat":"misc","amount":880,"note":"[匯入] 其他支出 11502中興保全1805 11412勞保4571 11412勞退1953 牛肉一批12240 餐盒一批9840"},{"id":"imp_2026-03-04_exp_勞健保勞退","date":"2026-03-04","type":"expense","cat":"staff","amount":6524,"note":"[匯入] 勞健保勞退"},{"id":"imp_2026-03-05_inc","date":"2026-03-05","type":"income","pays":{"cash":10021,"linepay":10070,"jkopay":675,"easycard":760},"note":"[匯入] 營業額21526"},{"id":"imp_2026-03-05_exp_食材進貨","date":"2026-03-05","type":"expense","cat":"food","amount":3880,"note":"[匯入] 食材進貨"},{"id":"imp_2026-03-05_exp_其他支出","date":"2026-03-05","type":"expense","cat":"misc","amount":1225,"note":"[匯入] 其他支出 11502員工薪資84787"},{"id":"imp_2026-03-05_exp_非常態性支出","date":"2026-03-05","type":"expense","cat":"misc","amount":258,"note":"[匯入] 非常態性支出"},{"id":"imp_2026-03-06_inc","date":"2026-03-06","type":"income","pays":{"cash":10250,"linepay":7505,"jkopay":935,"easycard":760},"note":"[匯入] 營業額19450"},{"id":"imp_2026-03-06_exp_食材進貨","date":"2026-03-06","type":"expense","cat":"food","amount":5629,"note":"[匯入] 食材進貨"},{"id":"imp_2026-03-06_exp_其他支出","date":"2026-03-06","type":"expense","cat":"misc","amount":734,"note":"[匯入] 其他支出"},{"id":"imp_2026-03-09_inc","date":"2026-03-09","type":"income","pays":{"cash":8995,"linepay":8835,"jkopay":475,"easycard":1770},"note":"[匯入] 營業額20075"},{"id":"imp_2026-03-09_exp_食材進貨","date":"2026-03-09","type":"expense","cat":"food","amount":3490,"note":"[匯入] 食材進貨"},{"id":"imp_2026-03-09_exp_其他支出","date":"2026-03-09","type":"expense","cat":"misc","amount":4130,"note":"[匯入] 其他支出"},{"id":"imp_2026-03-09_exp_非常態性支出","date":"2026-03-09","type":"expense","cat":"misc","amount":3000,"note":"[匯入] 非常態性支出"},{"id":"imp_2026-03-10_inc","date":"2026-03-10","type":"income","pays":{"cash":12761,"linepay":8665,"jkopay":1020,"easycard":1605},"note":"[匯入] 營業額24051"},{"id":"imp_2026-03-10_exp_食材進貨","date":"2026-03-10","type":"expense","cat":"food","amount":7495,"note":"[匯入] 食材進貨"},{"id":"imp_2026-03-10_exp_其他支出","date":"2026-03-10","type":"expense","cat":"misc","amount":1781,"note":"[匯入] 其他支出"},{"id":"imp_2026-03-10_exp_瓦斯","date":"2026-03-10","type":"expense","cat":"fixed","amount":1200,"note":"[匯入] 瓦斯"},{"id":"imp_2026-03-11_inc","date":"2026-03-11","type":"income","pays":{"cash":10448,"linepay":11335,"jkopay":1885,"easycard":2115},"note":"[匯入] 營業額25783"},{"id":"imp_2026-03-11_exp_食材進貨","date":"2026-03-11","type":"expense","cat":"food","amount":5509,"note":"[匯入] 食材進貨"},{"id":"imp_2026-03-11_exp_其他支出","date":"2026-03-11","type":"expense","cat":"misc","amount":250,"note":"[匯入] 其他支出 11502網路費999"},{"id":"imp_2026-03-11_exp_電話網路","date":"2026-03-11","type":"expense","cat":"fixed","amount":999,"note":"[匯入] 電話網路"},{"id":"imp_2026-03-12_inc","date":"2026-03-12","type":"income","pays":{"cash":9258,"linepay":9545,"jkopay":2980,"easycard":1000},"note":"[匯入] 營業額22783"},{"id":"imp_2026-03-12_exp_食材進貨","date":"2026-03-12","type":"expense","cat":"food","amount":6685,"note":"[匯入] 食材進貨"},{"id":"imp_2026-03-12_exp_其他支出","date":"2026-03-12","type":"expense","cat":"misc","amount":375,"note":"[匯入] 其他支出 店機話費407"},{"id":"imp_2026-03-12_exp_電話網路","date":"2026-03-12","type":"expense","cat":"fixed","amount":407,"note":"[匯入] 電話網路"},{"id":"imp_2026-03-13_inc","date":"2026-03-13","type":"income","pays":{"cash":8430,"linepay":6990,"jkopay":5395,"easycard":0},"note":"[匯入] 營業額20815"},{"id":"imp_2026-03-13_exp_食材進貨","date":"2026-03-13","type":"expense","cat":"food","amount":3820,"note":"[匯入] 食材進貨"},{"id":"imp_2026-03-13_exp_其他支出","date":"2026-03-13","type":"expense","cat":"misc","amount":1490,"note":"[匯入] 其他支出"},{"id":"imp_2026-03-13_exp_瓦斯","date":"2026-03-13","type":"expense","cat":"fixed","amount":1200,"note":"[匯入] 瓦斯"},{"id":"imp_2026-03-16_inc","date":"2026-03-16","type":"income","pays":{"cash":9402,"linepay":10510,"jkopay":2405,"easycard":1465},"note":"[匯入] 營業額23782"},{"id":"imp_2026-03-16_exp_食材進貨","date":"2026-03-16","type":"expense","cat":"food","amount":10832,"note":"[匯入] 食材進貨"},{"id":"imp_2026-03-16_exp_其他支出","date":"2026-03-16","type":"expense","cat":"misc","amount":6589,"note":"[匯入] 其他支出 健保費1886"},{"id":"imp_2026-03-16_exp_勞健保勞退","date":"2026-03-16","type":"expense","cat":"staff","amount":1886,"note":"[匯入] 勞健保勞退"},{"id":"imp_2026-03-16_exp_電費","date":"2026-03-16","type":"expense","cat":"fixed","amount":5763,"note":"[匯入] 電費"},{"id":"imp_2026-03-17_inc","date":"2026-03-17","type":"income","pays":{"cash":9280,"linepay":11680,"jkopay":3770,"easycard":465},"note":"[匯入] 營業額25195"},{"id":"imp_2026-03-17_exp_食材進貨","date":"2026-03-17","type":"expense","cat":"food","amount":7878,"note":"[匯入] 食材進貨"},{"id":"imp_2026-03-17_exp_其他支出","date":"2026-03-17","type":"expense","cat":"misc","amount":2520,"note":"[匯入] 其他支出 租金81500＋手續費15 美食家月結9930 +攤位租金12000"},{"id":"imp_2026-03-18_inc","date":"2026-03-18","type":"income","pays":{"cash":14675,"linepay":10105,"jkopay":1330,"easycard":500},"note":"[匯入] 營業額26610"},{"id":"imp_2026-03-18_exp_食材進貨","date":"2026-03-18","type":"expense","cat":"food","amount":8940,"note":"[匯入] 食材進貨"},{"id":"imp_2026-03-18_exp_其他支出","date":"2026-03-18","type":"expense","cat":"misc","amount":245,"note":"[匯入] 其他支出"},{"id":"imp_2026-03-19_inc","date":"2026-03-19","type":"income","pays":{"cash":8196,"linepay":10166,"jkopay":735,"easycard":635},"note":"[匯入] 營業額19732"},{"id":"imp_2026-03-19_exp_食材進貨","date":"2026-03-19","type":"expense","cat":"food","amount":6286,"note":"[匯入] 食材進貨"},{"id":"imp_2026-03-19_exp_其他支出","date":"2026-03-19","type":"expense","cat":"misc","amount":420,"note":"[匯入] 其他支出"},{"id":"imp_2026-03-20_inc","date":"2026-03-20","type":"income","pays":{"cash":9256,"linepay":11830,"jkopay":325,"easycard":1080},"note":"[匯入] 營業額22491"},{"id":"imp_2026-03-20_exp_食材進貨","date":"2026-03-20","type":"expense","cat":"food","amount":1830,"note":"[匯入] 食材進貨"},{"id":"imp_2026-03-20_exp_進貨匯款","date":"2026-03-20","type":"expense","cat":"food","amount":8577,"note":"[匯入] 進貨匯款"},{"id":"imp_2026-03-20_exp_其他支出","date":"2026-03-20","type":"expense","cat":"misc","amount":1516,"note":"[匯入] 其他支出 美牛阪腱1件8577 高麗菜一批2002"},{"id":"imp_2026-03-20_exp_瓦斯","date":"2026-03-20","type":"expense","cat":"fixed","amount":1200,"note":"[匯入] 瓦斯"},{"id":"imp_2026-03-23_inc","date":"2026-03-23","type":"income","pays":{"cash":15802,"linepay":9960,"jkopay":1070,"easycard":1310},"note":"[匯入] 營業額28142"},{"id":"imp_2026-03-23_exp_食材進貨","date":"2026-03-23","type":"expense","cat":"food","amount":5650,"note":"[匯入] 食材進貨"},{"id":"imp_2026-03-23_exp_其他支出","date":"2026-03-23","type":"expense","cat":"misc","amount":270,"note":"[匯入] 其他支出 市話費1103"},{"id":"imp_2026-03-23_exp_電話網路","date":"2026-03-23","type":"expense","cat":"fixed","amount":1103,"note":"[匯入] 電話網路"},{"id":"imp_2026-03-24_inc","date":"2026-03-24","type":"income","pays":{"cash":13060,"linepay":11360,"jkopay":1640,"easycard":555},"note":"[匯入] 營業額26615"},{"id":"imp_2026-03-24_exp_食材進貨","date":"2026-03-24","type":"expense","cat":"food","amount":11143,"note":"[匯入] 食材進貨"},{"id":"imp_2026-03-24_exp_其他支出","date":"2026-03-24","type":"expense","cat":"misc","amount":320,"note":"[匯入] 其他支出"},{"id":"imp_2026-03-25_inc","date":"2026-03-25","type":"income","pays":{"cash":10535,"linepay":9875,"jkopay":1275,"easycard":410},"note":"[匯入] 營業額22095"},{"id":"imp_2026-03-25_exp_食材進貨","date":"2026-03-25","type":"expense","cat":"food","amount":13320,"note":"[匯入] 食材進貨"},{"id":"imp_2026-03-25_exp_其他支出","date":"2026-03-25","type":"expense","cat":"misc","amount":1530,"note":"[匯入] 其他支出 淘寶營業用品一批9483"},{"id":"imp_2026-03-25_exp_瓦斯","date":"2026-03-25","type":"expense","cat":"fixed","amount":1200,"note":"[匯入] 瓦斯"},{"id":"imp_2026-03-26_inc","date":"2026-03-26","type":"income","pays":{"cash":16360,"linepay":12546,"jkopay":1245,"easycard":1445},"note":"[匯入] 營業額31596"},{"id":"imp_2026-03-26_exp_食材進貨","date":"2026-03-26","type":"expense","cat":"food","amount":6419,"note":"[匯入] 食材進貨"},{"id":"imp_2026-03-26_exp_其他支出","date":"2026-03-26","type":"expense","cat":"misc","amount":410,"note":"[匯入] 其他支出 11502電費2314"},{"id":"imp_2026-03-26_exp_電費","date":"2026-03-26","type":"expense","cat":"fixed","amount":2314,"note":"[匯入] 電費"},{"id":"imp_2026-03-27_inc","date":"2026-03-27","type":"income","pays":{"cash":7069,"linepay":4140,"jkopay":615,"easycard":340},"note":"[匯入] 營業額12164"},{"id":"imp_2026-03-27_exp_食材進貨","date":"2026-03-27","type":"expense","cat":"food","amount":4360,"note":"[匯入] 食材進貨"},{"id":"imp_2026-03-27_exp_其他支出","date":"2026-03-27","type":"expense","cat":"misc","amount":270,"note":"[匯入] 其他支出 11501勞保費3357 11411勞保滯納金69"},{"id":"imp_2026-03-27_exp_勞健保勞退","date":"2026-03-27","type":"expense","cat":"staff","amount":3426,"note":"[匯入] 勞健保勞退"},{"id":"imp_2026-03-30_inc","date":"2026-03-30","type":"income","pays":{"cash":23306,"linepay":7090,"jkopay":0,"easycard":750},"note":"[匯入] 營業額31146"},{"id":"imp_2026-03-30_exp_食材進貨","date":"2026-03-30","type":"expense","cat":"food","amount":5868,"note":"[匯入] 食材進貨"},{"id":"imp_2026-03-30_exp_其他支出","date":"2026-03-30","type":"expense","cat":"misc","amount":5617,"note":"[匯入] 其他支出"},{"id":"imp_2026-03-31_inc","date":"2026-03-31","type":"income","pays":{"cash":11288,"linepay":12769,"jkopay":975,"easycard":1425},"note":"[匯入] 營業額26457"},{"id":"imp_2026-03-31_exp_食材進貨","date":"2026-03-31","type":"expense","cat":"food","amount":6840,"note":"[匯入] 食材進貨"},{"id":"imp_2026-03-31_exp_其他支出","date":"2026-03-31","type":"expense","cat":"misc","amount":300,"note":"[匯入] 其他支出 11412健保費"},{"id":"imp_2026-03-31_exp_勞健保勞退","date":"2026-03-31","type":"expense","cat":"staff","amount":1830,"note":"[匯入] 勞健保勞退"},{"id":"imp_2026-03-31_exp_非常態性支出","date":"2026-03-31","type":"expense","cat":"misc","amount":3445,"note":"[匯入] 非常態性支出"}]</textarea>
-
+<div id="toast" role="status" hidden></div>
+<script src="calc.js"></script>
 <script>
-// 錯誤攔截，顯示在頁面上
-window.onerror = function(msg, src, line, col, err) {
-  var d = document.createElement('div');
-  d.style = 'position:fixed;top:0;left:0;right:0;background:#c62828;color:#fff;padding:12px;font-size:13px;z-index:9999;';
-  d.textContent = 'JS錯誤 第' + line + '行: ' + msg;
-  document.body.appendChild(d);
-  return false;
+const API_URL = '__API_URL__';
+const PAGES = { home:'首頁', entry:'記帳', list:'明細', vendor:'廠商帳款', pl:'損益表', cash:'現金流', fixed:'固定收支' };
+const KIND_LABEL = { 支出:'支出', 營收:'每日營收', 叫貨:'廠商叫貨', 付款:'付廠商', 入帳:'行動支付入帳', 業外收入:'業外收入', 存銀行:'存銀行' };
+const MULTI = { 營收:['現金', ...MOBILE, '匯款'], 入帳:MOBILE };
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const fmt = n => { const r = Math.round(n || 0); return r < 0 ? `(${(-r).toLocaleString()})` : r.toLocaleString(); };
+const cls = n => n < 0 ? 'neg' : 'pos';
+const today = () => new Date().toLocaleDateString('sv', { timeZone:'Asia/Taipei' });
+const newId = () => 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+let session = sessionStorage.getItem('shiyou_session') || '';
+let data = null, page = 'home', month = today().slice(0, 7), wholeYear = false, listKind = '', query = '';
+let draft = null;
+
+async function send(body) {
+  const res = await fetch(API_URL, { method:'POST', body:JSON.stringify(body) });
+  return res.json();
+}
+async function api(body) {
+  const res = await send({ ...body, session });
+  if (res.code === 'AUTH') { setSession(''); $('login').hidden = false; }
+  if (!res.success) throw new Error(res.message);
+  return res;
+}
+function setSession(s) {
+  session = s;
+  if (s) sessionStorage.setItem('shiyou_session', s); else sessionStorage.removeItem('shiyou_session');
+}
+let toastTimer;
+function toast(msg) {
+  $('toast').textContent = msg; $('toast').hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { $('toast').hidden = true; }, 3500);
+}
+async function load() {
+  if (!data) $('main').innerHTML = '<p>讀取中…</p>';
+  data = (await api({ action:'load' })).data;
+  render();
+}
+$('loginForm').onsubmit = async e => {
+  e.preventDefault();
+  const btn = e.target.querySelector('button'); btn.disabled = true; $('loginMsg').textContent = '';
+  try {
+    const res = await send({ action:'login', password:$('pw').value });
+    if (!res.success) { $('loginMsg').textContent = res.message; return; }
+    $('pw').value = ''; setSession(res.session); $('login').hidden = true;
+    // 登入過期時記到一半的內容還在畫面上，不要重畫
+    if (!data) await load();
+  } catch { $('loginMsg').textContent = '連不上，請稍後再試'; } finally { btn.disabled = false; }
 };
 
-var REC = 'sy_rec', PCK = 'sy_pay', ECK = 'sy_exp';
-var COLORS = ['#4caf50','#2196f3','#9c27b0','#ff9800','#e91e63','#00bcd4','#795548','#607d8b','#f44336','#3f51b5'];
-var DEF_PAY = [
-  {id:'cash',    name:'現金',    color:'#4caf50'},
-  {id:'linepay', name:'Line Pay',color:'#2196f3'},
-  {id:'jkopay',  name:'街口支付',color:'#9c27b0'},
-  {id:'easycard',name:'悠遊卡',  color:'#ff9800'}
-];
-var DEF_EXP = [
-  {id:'food',   name:'進貨',             color:'#ff9800'},
-  {id:'rent',   name:'租金',             color:'#795548'},
-  {id:'staff',  name:'員工薪資',         color:'#f44336'},
-  {id:'insur',  name:'勞保勞退',         color:'#e91e63'},
-  {id:'equip',  name:'設備攤提',         color:'#607d8b'},
-  {id:'elec',   name:'電費',             color:'#fdd835'},
-  {id:'water',  name:'水費',             color:'#29b6f6'},
-  {id:'gas',    name:'瓦斯',             color:'#ff7043'},
-  {id:'supply', name:'營業用品',         color:'#66bb6a'},
-  {id:'pest',   name:'除蟲消毒',         color:'#8d6e63'},
-  {id:'tel',    name:'電話網路／音樂月租',color:'#5c6bc0'},
-  {id:'guard',  name:'保全費',           color:'#455a64'},
-  {id:'fee',    name:'手續費',           color:'#ab47bc'},
-  {id:'ship',   name:'運費',             color:'#26a69a'},
-  {id:'tax',    name:'營業稅',           color:'#ef5350'},
-  {id:'misc',   name:'非常態性支出',     color:'#bdbdbd'},
-  {id:'meal',   name:'餐費',             color:'#ffca28'},
-];
-var records = [], payCats = [], expCats = [], selPC = COLORS[0], selEC = COLORS[0];
-
-var API = 'https://script.google.com/macros/s/AKfycbwicwSWLGZivIVMtrVMmJx2ORJ0G-SFhGC5rPtbSIQgToCKgfKcq2wbxv2AzNVf_7Wg/exec';
-
-function showLoading(on) {
-  document.getElementById('loading-bar').style.display = on ? 'block' : 'none';
+function go(p) { page = p; if (p !== 'entry') draft = null; render(); scrollTo(0, 0); }
+function render() {
+  $('nav').innerHTML = '<h1>食悠餐桌</h1>' + Object.entries(PAGES).map(([k, v]) => `<button class="${k === page ? 'on' : ''}" ${k === page ? 'aria-current="page"' : ''} onclick="go('${k}')">${v}</button>`).join('') + '<button class="out" onclick="logout()">登出</button>';
+  $('main').innerHTML = `<h2>${PAGES[page]}</h2>` + VIEW[page]();
 }
-function showToast(msg, ok) {
-  var t = document.getElementById('toast');
-  t.textContent = msg;
-  t.style.background = ok === false ? '#c62828' : '#323232';
-  t.style.display = 'block';
-  setTimeout(function(){ t.style.display = 'none'; }, 2500);
-}
-function setSyncStatus(msg) {
-  var el = document.getElementById('sync-status');
-  if (el) el.textContent = msg;
-}
+async function logout() { try { await api({ action:'logout' }); } catch {} setSession(''); location.reload(); }
 
-function apiGet(params, cb) {
-  var url = API + '?' + Object.keys(params).map(function(k){ return k + '=' + encodeURIComponent(params[k]); }).join('&');
-  showLoading(true);
-  fetch(url)
-    .then(function(r){ return r.json(); })
-    .then(function(data){ showLoading(false); cb(null, data); })
-    .catch(function(err){ showLoading(false); cb(err); });
+const row = (a, b, c = '') => `<div class="row ${c}"><span>${esc(a)}</span><span>${fmt(b)}</span></div>`;
+const monthBar = extra => `<div class="bar"><button aria-label="上個月" onclick="shift(-1)">◀</button><input type="month" aria-label="月份" value="${month}" onchange="if(this.value){month=this.value;render()}"><button aria-label="下個月" onclick="shift(1)">▶</button>${extra || ''}</div>`;
+function shift(n) {
+  const [y, m] = month.split('-').map(Number);
+  const i = y * 12 + m - 1 + n;
+  month = `${Math.floor(i / 12)}-${String(i % 12 + 1).padStart(2, '0')}`; render();
 }
+const missingOf = m => findMissing(data, today().slice(0, 7)).filter(x => !m || x.month === m);
+const missWarn = m => {
+  const x = missingOf(m).filter(i => i.name !== '行動支付入帳');
+  return x.length ? `<div class="card warn">這個月還缺：${x.map(i => i.name).join('、')}，淨利先別當真。</div>` : '';
+};
+const cats = () => data.settings['類別'].split('|');
+const vendors = () => data.settings['廠商'].split('|');
+const yearButtons = () => `<button class="${wholeYear ? '' : 'primary'}" aria-pressed="${!wholeYear}" onclick="wholeYear=false;render()">單月</button><button class="${wholeYear ? 'primary' : ''}" aria-pressed="${wholeYear}" onclick="wholeYear=true;render()">全年</button>`;
+const shownMonths = () => monthsOf(month.slice(0, 4)).filter(m => m <= today().slice(0, 7));
 
-function apiPost(body, cb) {
-  showLoading(true);
-  fetch(API, {
-    method: 'POST',
-    body: JSON.stringify(body)
-  })
-    .then(function(r){ return r.json(); })
-    .then(function(data){ showLoading(false); cb(null, data); })
-    .catch(function(err){ showLoading(false); cb(err); });
+function plRows(m) {
+  const names = [...cats().filter(c => c !== '進貨' && !DEPOSIT_CATS.includes(c)), FEE_LABEL];
+  return [['營業收入', m.revenueTotal], ['食材成本', m.food], ['毛利', m.gross, 1], ...names.map(c => [c, m.expense[c] || 0]),
+    ['營業淨利', m.operating, 1], ['業外收入', m.other], ['本期淨利', m.net, 1]];
 }
-
-function load() {
-  setSyncStatus('⏳ 同步中...');
-  apiGet({action:'getCats'}, function(err, data) {
-    if (err || !data.ok) {
-      payCats = DEF_PAY.map(function(x){ return {id:x.id,name:x.name,color:x.color}; });
-      expCats = DEF_EXP.map(function(x){ return {id:x.id,name:x.name,color:x.color}; });
-      setSyncStatus('⚠️ 類別載入失敗，使用預設值');
-    } else {
-      payCats = (data.payCats && data.payCats.length) ? data.payCats : DEF_PAY.map(function(x){ return {id:x.id,name:x.name,color:x.color}; });
-      expCats = (data.expCats && data.expCats.length) ? data.expCats : DEF_EXP.map(function(x){ return {id:x.id,name:x.name,color:x.color}; });
-    }
-    renderPayInputs();
-    renderExpSelect();
-    loadSettings();
-  });
+function yearTable(list, rowsOf, total) {
+  const all = list.map(rowsOf);
+  if (!all.length) return '<div class="card">這一年還沒有資料</div>';
+  const body = all[0].map((r, i) => ({ name:r[0], bold:r[2], v:all.map(a => a[i][1]) })).filter(r => r.bold || r.v.some(Boolean));
+  return `<div class="card scroll"><table><tr><th>項目</th>${list.map(m => `<th>${Number(m.month.slice(5))}月</th>`).join('')}${total ? '<th>合計</th>' : ''}</tr>${body.map(r => `<tr class="${r.bold ? 'b' : ''}"><td>${esc(r.name)}</td>${r.v.map(n => `<td class="${n < 0 ? 'neg' : ''}">${n ? fmt(n) : '-'}</td>`).join('')}${total ? `<td>${fmt(r.v.reduce((a, b) => a + b, 0))}</td>` : ''}</tr>`).join('')}</table></div>`;
 }
+const cashRows = m => [['期初餘額', m.opening, 1], ['現金收入', m.revenue['現金'] || 0], ['匯款收入', m.revenue['匯款'] || 0], ['業外收入', m.other], ['行動支付入帳', m.settledTotal], ['實付支出', -m.paid], ['期末餘額', m.closing, 1], ['行動支付還沒入帳', m.pending]];
 
-function loadSettings() {
-  apiGet({action:'getSettings'}, function(err, data) {
-    if (!err && data.ok && data.settings) {
-      var s = data.settings;
-      window._settingsCache = s;
-      if (s.openingCash) {
-        var el = document.getElementById('opening-cash');
-        if (el) el.value = s.openingCash;
-      }
-      if (s.openingBank) {
-        var el2 = document.getElementById('opening-bank');
-        if (el2) el2.value = s.openingBank;
-      }
-      updateOpeningTotal();
-    }
-    loadRecords();
-  });
+const VIEW = {
+  home() {
+    const m = calcMonth(data, month), debt = Object.values(calcVendors(data)).reduce((s, v) => s + v.ordered - v.paid, 0);
+    const byMonth = {};
+    missingOf().forEach(x => (byMonth[x.month] ||= []).push(x.name));
+    return monthBar() + missWarn(month) + `
+      <div class="card"><p class="muted">本期淨利</p><p class="big ${cls(m.net)}">${fmt(m.net)}</p>
+      ${row('營業收入', m.revenueTotal)}${row('食材成本', m.food)}${row('其他費用', m.expenseTotal - m.food)}${row('業外收入', m.other)}
+      <div class="row"><span>毛利率</span><span>${m.revenueTotal ? (m.gross / m.revenueTotal * 100).toFixed(1) + '%' : '-'}</span></div></div>
+      <button class="card row" onclick="go('vendor')"><span>廠商還沒付的錢</span><span>${fmt(debt)}</span></button>
+      <div class="card"><h3>還沒登的資料</h3>${Object.entries(byMonth).map(([k, v]) => `<div class="row"><span style="flex:none">${k}</span><span style="white-space:normal;text-align:right">${v.join('、')}</span></div>`).join('') || '<p>都齊了</p>'}</div>`;
+  },
+  entry() {
+    draft ||= { kind:'支出', date:today(), item:'', vendor:'' };
+    const f = draft, multi = MULTI[f.kind], isVendor = f.kind === '叫貨' || f.kind === '付款';
+    const chips = (key, list, label = x => x) => `<div class="chips">${list.map(x => `<button type="button" class="${f[key] === x ? 'on' : ''}" aria-pressed="${f[key] === x}" data-v="${esc(x)}" onclick="pick('${key}',this.dataset.v)">${esc(label(x))}</button>`).join('')}</div>`;
+    return `<form class="card" onsubmit="saveEntry(event)">
+      ${f.id ? '<p class="muted">正在修改一筆紀錄</p>' : chips('kind', Object.keys(KIND_LABEL), x => KIND_LABEL[x])}
+      <label class="f" for="fDate">日期</label><input id="fDate" type="date" required value="${f.date}" onchange="draft.date=this.value">
+      ${isVendor ? `<label class="f">廠商</label>${chips('vendor', vendors())}` : ''}
+      ${f.kind === '支出' || (f.kind === '叫貨' && f.vendor === '其他') ? `<label class="f">類別</label>${chips('item', cats())}` : ''}
+      ${multi && !f.id ? `<div class="two">${multi.map((p, i) => `<div><label class="f" for="m${i}">${p}</label><input id="m${i}" class="amt" inputmode="numeric" value="${esc(f['m' + i])}" oninput="draft.m${i}=this.value"></div>`).join('')}</div>`
+        : `${multi ? `<p class="muted" style="margin-top:14px">${esc(f.item)}</p>` : ''}<label class="f" for="fAmt">金額（同一天好幾筆可以打 1290+1115）</label><input id="fAmt" class="amt" inputmode="text" value="${esc(f.amount)}" oninput="draft.amount=this.value">`}
+      <div class="two">
+      ${f.kind === '支出' ? `<div><label class="f" for="fMonth">算哪個月的費用（空白＝同日期）</label><input id="fMonth" type="month" value="${esc(f.month)}" onchange="draft.month=this.value"></div>` : ''}
+      <div><label class="f" for="fNote">備註</label><input id="fNote" maxlength="200" value="${esc(f.note)}" oninput="draft.note=this.value"></div></div>
+      <div class="bar" style="margin:22px 0 0"><button class="primary">${f.id ? '儲存修改' : '記下來'}</button>
+      ${f.id ? `<button type="button" onclick="go('list')">取消</button><button type="button" class="neg" onclick="removeEntry()">刪除</button>` : ''}</div></form>`;
+  },
+  list() {
+    return monthBar(`<select aria-label="類型" onchange="listKind=this.value;render()"><option value="">全部</option>${Object.entries(KIND_LABEL).map(([k, v]) => `<option value="${k}" ${k === listKind ? 'selected' : ''}>${v}</option>`).join('')}</select>
+      <input type="search" aria-label="搜尋" placeholder="搜尋類別、廠商、備註" value="${esc(query)}" oninput="query=this.value;$('rows').innerHTML=listRows()">`) + `<div class="card" id="rows">${listRows()}</div>`;
+  },
+  vendor() {
+    return `<div class="card">${Object.entries(calcVendors(data)).map(([n, v]) => `<button class="row" data-v="${esc(n)}" onclick="payVendor(this.dataset.v)"><span>${esc(n)}<br><span class="muted" style="font-weight:400">叫貨 ${fmt(v.ordered)}　已付 ${fmt(v.paid)}</span></span><span class="${v.ordered > v.paid ? 'neg' : ''}">未付 ${fmt(v.ordered - v.paid)}</span></button>`).join('')}</div><p class="muted">點廠商可以直接登付款。</p>`;
+  },
+  pl() {
+    if (wholeYear) return monthBar(yearButtons()) + yearTable(shownMonths().map(m => calcMonth(data, m)), plRows, true);
+    const m = calcMonth(data, month);
+    return monthBar(yearButtons()) + missWarn(month) + `<div class="card">${plRows(m).filter(r => r[2] || r[1]).map(r => row(r[0], r[1], r[2] ? 'total' : '')).join('')}<div class="row"><span>毛利率</span><span>${m.revenueTotal ? (m.gross / m.revenueTotal * 100).toFixed(1) + '%' : '-'}</span></div></div>`;
+  },
+  cash() {
+    const list = calcRange(data, shownMonths()), m = list.find(x => x.month === month);
+    const late = missingOf().some(x => x.name === '行動支付入帳' && x.month <= month);
+    return monthBar(yearButtons()) + (late ? '<div class="card warn">有月份的行動支付入帳還沒登，餘額會比實際少很多。</div>' : '') +
+      (wholeYear ? yearTable(list, cashRows, false) : m ? `<div class="card">${cashRows(m).map(r => row(r[0], r[1], r[2] ? 'total' : '')).join('')}</div>` : '<div class="card">這個月還沒到</div>');
+  },
+  fixed() {
+    const now = today().slice(0, 7);
+    return `<div class="card">${data.fixed.map(f => `<div class="row"><span>${esc(f.name)}<br><span class="muted" style="font-weight:400">${esc(f.item)}　${f.start} 起${f.end ? '，到 ' + f.end : ''}${f.noncash ? '　不動現金' : ''}</span></span><span>${fmt(f.amount)} ${!f.end || f.end > now ? `<button data-v="${esc(f.id)}" onclick="stopFixed(this.dataset.v)">停止</button>` : ''}</span></div>`).join('')}</div>
+      <form class="card" onsubmit="addFixed(event)"><h3>新增固定收支</h3><p class="muted">調整金額：先停止舊的，再新增一筆。</p><div class="two">
+      <div><label class="f" for="xKind">類型</label><select id="xKind" onchange="$('xCat').hidden=this.value!=='支出'"><option>支出</option><option>業外收入</option></select></div>
+      <div><label class="f" for="xName">項目名稱</label><input id="xName" required maxlength="50"></div>
+      <div id="xCat"><label class="f" for="xItem">類別</label><select id="xItem">${cats().map(c => `<option>${esc(c)}</option>`).join('')}</select></div>
+      <div><label class="f" for="xAmt">每月金額</label><input id="xAmt" inputmode="numeric" required></div>
+      <div><label class="f" for="xStart">從哪個月開始</label><input id="xStart" type="month" required value="${now}"></div></div>
+      <button class="primary" style="margin-top:18px">新增</button></form>`;
+  },
+};
+
+function listRows() {
+  const q = query.trim();
+  // 有搜尋就找全部月份
+  const rows = data.records.filter(r => (q ? [r.item, r.vendor, r.note, r.date].join(' ').includes(q) : r.date.startsWith(month)) && (!listKind || r.kind === listKind)).sort((a, b) => b.date.localeCompare(a.date));
+  return `<div class="row total"><span>${rows.length} 筆</span><span>${listKind || q ? fmt(rows.reduce((s, r) => s + r.amount, 0)) : ''}</span></div>` + rows.slice(0, 300).map(r => `<button class="row" data-v="${esc(r.id)}" onclick="editEntry(this.dataset.v)"><span>${r.date.slice(5)}　${esc(r.vendor || r.item)}<br><span class="muted" style="font-weight:400">${KIND_LABEL[r.kind]}${r.month !== r.date.slice(0, 7) ? '　算 ' + r.month : ''}　${esc(r.note)}</span></span><span>${fmt(r.amount)}</span></button>`).join('') + (rows.length > 300 ? '<p class="muted">只列前 300 筆，請縮小範圍</p>' : '');
 }
-
-function loadRecords() {
-  apiGet({action:'getRecords'}, function(err, data) {
-    if (err || !data.ok) {
-      setSyncStatus('⚠️ 記錄載入失敗');
-      showToast('載入失敗，請重新整理', false);
-      return;
-    }
-    records = data.data || [];
-    var now = new Date();
-    var ts = now.getHours() + ':' + String(now.getMinutes()).padStart(2,'0');
-    setSyncStatus('✅ 已同步 ' + ts + '　共 ' + records.length + ' 筆');
-    renderTodayList();
-    updateSum();
-  });
+function pick(key, v) {
+  draft[key] = v;
+  if (key === 'kind') { draft.item = ''; draft.vendor = ''; }
+  render();
 }
+function editEntry(id) {
+  const r = data.records.find(x => x.id === id);
+  draft = { ...r, amount:String(r.amount), month:r.month === r.date.slice(0, 7) ? '' : r.month };
+  page = 'entry'; render(); scrollTo(0, 0);
+}
+function payVendor(v) { draft = { kind:'付款', date:today(), item:'', vendor:v }; page = 'entry'; render(); }
 
-function saveR() { /* 雲端版不用本地存 */ }
-
-function saveSettings() {
-  var cash = document.getElementById('opening-cash').value || '0';
-  var bank = document.getElementById('opening-bank').value || '0';
-  var month = document.getElementById('summary-month').value;
-  var key = month ? 'opening_' + month : 'openingCash';
-  var settings = {openingCash: cash, openingBank: bank};
-  if (month) {
-    settings['opening_cash_' + month] = cash;
-    settings['opening_bank_' + month] = bank;
+// 只接受數字和加減，例如 1290+1115
+function amountOf(s) {
+  const t = String(s ?? '').replace(/[,\s$=]/g, '').replace(/＋/g, '+');
+  if (!t) return 0;
+  if (!/^[+-]?\d+(\.\d+)?([+-]\d+(\.\d+)?)*$/.test(t)) throw new Error('金額只能打數字和加號：' + s);
+  return t.match(/[+-]?\d+(\.\d+)?/g).reduce((a, b) => a + Number(b), 0);
+}
+function buildRows(f) {
+  if (!f.date) throw new Error('請選日期');
+  const base = { date:f.date, kind:f.kind, month:(f.kind === '支出' && f.month) || f.date.slice(0, 7), noncash:f.noncash || '', vendor:f.vendor || '', note:(f.note || '').trim() };
+  if (MULTI[f.kind] && !f.id) {
+    const rows = MULTI[f.kind].map((item, i) => ({ ...base, id:newId() + i, item, amount:amountOf(f['m' + i]) })).filter(r => r.amount);
+    if (!rows.length) throw new Error('還沒填金額');
+    return rows;
   }
-  apiPost({action:'saveSettings', settings:settings}, function(err, data){
-    if (err || !data.ok) { showToast('設定儲存失敗', false); return; }
-    // 更新本地快取
-    if (!window._settingsCache) window._settingsCache = {};
-    Object.keys(settings).forEach(function(k){ window._settingsCache[k] = settings[k]; });
-    showToast('✓ ' + (month||'') + ' 期初設定已儲存');
-  });
+  const isVendor = f.kind === '叫貨' || f.kind === '付款';
+  if (isVendor && !f.vendor) throw new Error('請選廠商');
+  const item = f.kind === '付款' ? '付款' : f.kind === '叫貨' ? (f.vendor === '其他' ? f.item : '進貨') : f.kind === '支出' || MULTI[f.kind] ? f.item : f.kind;
+  if (!item) throw new Error('請選類別');
+  const amount = amountOf(f.amount);
+  if (!amount) throw new Error('還沒填金額');
+  return [{ ...base, id:f.id || newId(), item, amount }];
 }
-function saveP() {
-  apiPost({action:'saveCats', payCats:payCats, expCats:expCats}, function(err, data){
-    if (err || !data.ok) { showToast('類別儲存失敗', false); return; }
-    showToast('類別已儲存');
-  });
+let saving = false;
+async function run(fn, done) {
+  if (saving) return;
+  saving = true;
+  try { await fn(); toast(done); } catch (e) { toast(e instanceof TypeError ? '連線中斷，沒有確定存到，請再按一次' : e.message); } finally { saving = false; }
 }
-function saveE() { saveP(); }
-function fmt(n) { return '$' + Math.round(n).toLocaleString(); }
-function uid() { return 'u' + Date.now() + Math.random().toString(36).slice(2,5); }
-function gd() { return document.getElementById('entry-date').value; }
-
-function importHistorical() {
-  try {
-    var jsonStr = document.getElementById('historical-json').value;
-    var data = JSON.parse(jsonStr);
-    var btn = document.getElementById('imp-btn');
-    var notice = document.getElementById('imp-notice');
-    btn.disabled = true;
-    btn.textContent = '⏳ 匯入中，請稍候...';
-    notice.textContent = '正在上傳資料到 Google 試算表，請勿關閉頁面...';
-    apiPost({action:'importRecords', records:data}, function(err, res){
-      if (err || !res.ok) {
-        btn.disabled = false;
-        btn.textContent = '📥 匯入 1～3月 歷史資料';
-        notice.textContent = '匯入失敗：' + (err ? err.message : '請重試');
-        notice.style.background = '#ffcdd2';
-        return;
-      }
-      btn.textContent = '✅ 已匯入 ' + res.added + ' 筆完成';
-      btn.style.background = '#388e3c';
-      notice.innerHTML = '<b>✅ 匯入完成！</b>新增 <b>' + res.added + '</b> 筆已上傳到 Google 試算表。';
-      notice.style.background = '#e8f5e9';
-      notice.style.borderColor = '#66bb6a';
-      notice.style.color = '#1b5e20';
-      loadRecords();
-    });
-  } catch(e) {
-    document.getElementById('imp-notice').textContent = '匯入失敗：' + e.message;
-    document.getElementById('imp-notice').style.background = '#ffcdd2';
-  }
+function saveEntry(e) {
+  e.preventDefault();
+  run(async () => {
+    // 存失敗再按一次會用同一組編號，後端不會重複記
+    const key = JSON.stringify({ ...draft, pending:undefined });
+    const rows = draft.pending?.key === key ? draft.pending.rows : buildRows(draft);
+    const isNew = !draft.id && draft.pending?.key !== key;
+    // 整月合計（例如 11/30 登的月報）也會擋到同月的營收
+    const monthly = rows[0].kind === '營收' && data.records.some(d => d.kind === '營收' && d.month === rows[0].month && d.note.includes('整月合計'));
+    const same = rows.some(r => data.records.some(d => d.date === r.date && d.kind === r.kind && d.item === r.item && d.vendor === r.vendor && (MULTI[r.kind] || d.amount === r.amount)));
+    if (isNew && (same || monthly) && !confirm(monthly ? '這個月已經登過整月合計的營收，再登會重複。還是要記嗎？' : '同一天已經有一樣的紀錄，確定不是重複？')) throw new Error('沒有儲存');
+    draft.pending = { key, rows };
+    await api({ action:'save', rows });
+    const ids = new Set(rows.map(r => r.id));
+    data.records = data.records.filter(r => !ids.has(r.id)).concat(rows);
+    const editing = draft.id;
+    month = rows[0].date.slice(0, 7);
+    if (editing) go('list'); else { draft = { kind:draft.kind, date:draft.date, item:'', vendor:'' }; render(); }
+  }, '已儲存');
 }
-
-function sw(tab) {
-  ['entry','history','summary','settings','pl','search','payable'].forEach(function(id) {
-    document.getElementById('tab-'+id).classList.toggle('active', id===tab);
-    document.getElementById('page-'+id).classList.toggle('active', id===tab);
-  });
-  if (tab === 'history') renderHistory();
-  if (tab === 'summary') renderSummary();
-  if (tab === 'settings') renderSettings();
-  if (tab === 'pl') renderPL();
-  if (tab === 'search') initSearch();
-  if (tab === 'payable') initPayable();
+function removeEntry() {
+  if (!confirm('確定刪除這筆？')) return;
+  run(async () => {
+    await api({ action:'delete', id:draft.id });
+    data.records = data.records.filter(r => r.id !== draft.id);
+    go('list');
+  }, '已刪除');
+}
+function stopFixed(id) {
+  const f = data.fixed.find(x => x.id === id), end = today().slice(0, 7);
+  if (!confirm(`「${f.name}」算到 ${end} 為止，下個月起不再計入？`)) return;
+  run(async () => { const n = { ...f, end }; await api({ action:'saveFixed', rows:[n] }); data.fixed = data.fixed.map(x => x.id === id ? n : x); render(); }, '已停止');
+}
+function addFixed(e) {
+  e.preventDefault();
+  run(async () => {
+    const kind = $('xKind').value;
+    const n = { id:newId(), kind, name:$('xName').value.trim(), item:kind === '支出' ? $('xItem').value : '業外收入', amount:amountOf($('xAmt').value), start:$('xStart').value, end:'', noncash:'', note:'' };
+    await api({ action:'saveFixed', rows:[n] }); data.fixed.push(n); render();
+  }, '已新增');
 }
 
-function setToday() {
-  var d = new Date();
-  document.getElementById('entry-date').value =
-    d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
-  renderTodayList(); updateSum();
-}
-
-function renderPayInputs() {
-  var html = '<div class="pgrid">';
-  payCats.forEach(function(p) {
-    html += '<div class="fld"><label>'
-      + '<span style="width:9px;height:9px;border-radius:50%;background:' + p.color + ';display:inline-block;margin-right:4px;"></span>'
-      + p.name + '</label>'
-      + '<input type="number" id="pay-' + p.id + '" placeholder="0" min="0"></div>';
-  });
-  html += '</div>';
-  document.getElementById('pay-inputs').innerHTML = html;
-}
-
-function renderExpSelect() {
-  document.getElementById('exp-cat').innerHTML =
-    expCats.map(function(e) { return '<option value="' + e.id + '">' + e.name + '</option>'; }).join('');
-}
-
-function incTotal(r) {
-  return payCats.reduce(function(s,p) { return s + ((r.pays && r.pays[p.id]) || 0); }, 0);
-}
-
-function addIncome() {
-  var date = gd(); if (!date) { alert('請先選擇日期'); return; }
-  var pays = {}, total = 0;
-  payCats.forEach(function(p) {
-    var el = document.getElementById('pay-' + p.id);
-    var v = el ? (parseFloat(el.value) || 0) : 0;
-    pays[p.id] = v; total += v;
-  });
-  if (!total) { alert('請輸入收入金額'); return; }
-  var inType = document.getElementById('in-type') ? document.getElementById('in-type').value : 'operating';
-  var rec = {id:uid(), date:date, type:'income', pays:pays, note:document.getElementById('in-note').value.trim(), inType:inType};
-  payCats.forEach(function(p) { var el = document.getElementById('pay-'+p.id); if(el) el.value = ''; });
-  document.getElementById('in-note').value = '';
-  records.push(rec);
-  renderTodayList(); updateSum();
-  apiPost({action:'addRecord', record:rec}, function(err, data){
-    if (err || !data.ok) { showToast('儲存失敗，請重試', false); records.pop(); renderTodayList(); updateSum(); return; }
-    showToast('✓ 收入已儲存');
-  });
-}
-
-function addExpense() {
-  var date = gd(); if (!date) { alert('請先選擇日期'); return; }
-  var amt = parseFloat(document.getElementById('exp-amount').value) || 0;
-  if (!amt) { alert('請輸入金額'); return; }
-  var accrual = document.getElementById('exp-accrual').value || date.slice(0,7);
-  var noncash = document.getElementById('exp-noncash').checked ? 1 : 0;
-  var rec = {id:uid(), date:date, type:'expense',
-    cat: document.getElementById('exp-cat').value,
-    amount: amt,
-    note: document.getElementById('exp-note').value.trim(),
-    accrual: accrual,
-    noncash: noncash};
-  document.getElementById('exp-amount').value = '';
-  document.getElementById('exp-note').value = '';
-  document.getElementById('exp-noncash').checked = false;
-  records.push(rec);
-  renderTodayList(); updateSum();
-  apiPost({action:'addRecord', record:rec}, function(err, data){
-    if (err || !data.ok) { showToast('儲存失敗，請重試', false); records.pop(); renderTodayList(); updateSum(); return; }
-    showToast('✓ 支出已儲存');
-  });
-}
-
-function addSettle() {
-  var date = gd();
-  if (!date) { alert('請先選擇日期'); return; }
-  var cat = document.getElementById('settle-cat').value;
-  var amt = parseFloat(document.getElementById('settle-amount').value) || 0;
-  if (!amt) { alert('請輸入入帳金額'); return; }
-  var note = document.getElementById('settle-note').value.trim();
-  var rec = {id:uid(), date:date, type:'settle', cat:cat, amount:amt, note:note};
-  document.getElementById('settle-amount').value = '';
-  document.getElementById('settle-note').value = '';
-  records.push(rec);
-  renderTodayList(); updateSum();
-  apiPost({action:'addRecord', record:rec}, function(err, data){
-    if (err || !data.ok) { showToast('儲存失敗，請重試', false); records.pop(); renderTodayList(); updateSum(); return; }
-    showToast('✓ 入帳已儲存');
-  });
-}
-
-function addDeposit() {
-  var date = gd();
-  if (!date) { alert('請先選擇日期'); return; }
-  var dtype = document.getElementById('deposit-type').value;
-  var amt = parseFloat(document.getElementById('deposit-amount').value) || 0;
-  if (!amt) { alert('請輸入金額'); return; }
-  var note = document.getElementById('deposit-note').value.trim();
-  var rec = {id:uid(), date:date, type:'deposit', cat:dtype, amount:amt, note:note};
-  document.getElementById('deposit-amount').value = '';
-  document.getElementById('deposit-note').value = '';
-  records.push(rec);
-  renderTodayList(); updateSum();
-  apiPost({action:'addRecord', record:rec}, function(err, data){
-    if (err || !data.ok) { showToast('儲存失敗，請重試', false); records.pop(); renderTodayList(); updateSum(); return; }
-    showToast('✓ 銀行記錄已儲存');
-  });
-}
-
-function deleteRecord(id) {
-  if (!confirm('確定刪除？')) return;
-  var backup = records.slice();
-  records = records.filter(function(r) { return r.id !== id; });
-  renderTodayList(); updateSum();
-  apiPost({action:'deleteRecord', id:id}, function(err, data){
-    if (err || !data.ok) {
-      showToast('刪除失敗，請重試', false);
-      records = backup; renderTodayList(); updateSum();
-      return;
-    }
-    showToast('✓ 已刪除');
-  });
-}
-
-function renderTodayList() {
-  var date = gd();
-  var list = records.filter(function(r) { return r.date === date; });
-  var el = document.getElementById('today-list');
-  if (!list.length) { el.innerHTML = '<div class="empty">尚無記錄</div>'; return; }
-  el.innerHTML = list.map(function(r) {
-    var isImp = r.id && r.id.indexOf('imp_') === 0;
-    var impTag = isImp ? '<span class="tag tag-imp">匯入</span> ' : '';
-    if (r.type === 'income') {
-      var tags = payCats.filter(function(p){ return r.pays && r.pays[p.id]; }).map(function(p){
-        return '<span class="tag" style="background:' + p.color + '22;color:' + p.color + ';">' + p.name + ' ' + fmt(r.pays[p.id]) + '</span>';
-      }).join('');
-      return '<div class="lrow"><div>' + impTag + tags
-        + (r.note ? '<div style="font-size:12px;color:#888;margin-top:3px;">' + r.note + '</div>' : '')
-        + '</div><div style="font-weight:600;white-space:nowrap;">' + fmt(incTotal(r))
-        + '</div><button class="del" data-id="' + r.id + '" onclick="deleteRecord(this.dataset.id)">✕</button></div>';
-    } else if (r.type === 'deposit') {
-      var DL = {cash:'現金存入', transfer_in:'匯款收入', transfer_out:'匯款支出'};
-      var DC = {cash:'#388e3c', transfer_in:'#5c6bc0', transfer_out:'#e53935'};
-      var dc = DC[r.cat] || '#5c6bc0';
-      var dl = DL[r.cat] || r.cat;
-      var isOut = r.cat === 'transfer_out';
-      return '<div class="lrow"><div>'
-        + '<span class="tag" style="background:#ede7f6;color:#5c6bc0;font-size:10px;">銀行</span> '
-        + '<span class="tag" style="background:' + dc + '22;color:' + dc + ';">' + dl + '</span>'
-        + (r.note ? '<div style="font-size:12px;color:#888;margin-top:3px;">' + r.note + '</div>' : '')
-        + '</div><div style="font-weight:600;color:' + (isOut?'#c62828':'#5c6bc0') + ';white-space:nowrap;">'
-        + (isOut?'-':'') + fmt(r.amount)
-        + '</div><button class="del" data-id="' + r.id + '" onclick="deleteRecord(this.dataset.id)">✕</button></div>';
-    } else if (r.type === 'settle') {
-      var SL = {linepay:'Line Pay', jkopay:'街口支付', easycard:'悠遊卡'};
-      var SC = {linepay:'#2196f3', jkopay:'#9c27b0', easycard:'#ff9800'};
-      var sc = SC[r.cat] || '#607d8b';
-      var sl = SL[r.cat] || r.cat;
-      return '<div class="lrow"><div>'
-        + '<span class="tag" style="background:#e3f2fd;color:#1565c0;font-size:10px;">入帳</span> '
-        + '<span class="tag" style="background:' + sc + '22;color:' + sc + ';">' + sl + '</span>'
-        + (r.note ? '<div style="font-size:12px;color:#888;margin-top:3px;">' + r.note + '</div>' : '')
-        + '</div><div style="font-weight:600;color:#1565c0;white-space:nowrap;">' + fmt(r.amount)
-        + '</div><button class="del" data-id="' + r.id + '" onclick="deleteRecord(this.dataset.id)">✕</button></div>';
-    } else {
-      var cat = expCats.find(function(e){ return e.id === r.cat; }) || {name:r.cat, color:'#888'};
-      return '<div class="lrow"><div>' + impTag
-        + '<span class="tag" style="background:' + cat.color + '22;color:' + cat.color + ';">' + cat.name + '</span>'
-        + (r.note ? '<div style="font-size:12px;color:#888;margin-top:3px;">' + r.note + '</div>' : '')
-        + '</div><div style="font-weight:600;color:#c62828;white-space:nowrap;">' + fmt(r.amount)
-        + '</div><button class="del" data-id="' + r.id + '" onclick="deleteRecord(this.dataset.id)">✕</button></div>';
-    }
-  }).join('');
-}
-
-function updateSum() {
-  var date = gd(); var inc = 0, exp = 0;
-  records.filter(function(r){ return r.date === date; }).forEach(function(r){
-    if (r.type === 'income') inc += incTotal(r);
-    else if (r.type === 'expense' && !r.noncash) exp += r.amount || 0;
-    // settle、deposit、noncash 不算在今日收支
-  });
-  document.getElementById('ti').textContent = fmt(inc);
-  document.getElementById('te').textContent = fmt(exp);
-  var p = inc - exp;
-  var pe = document.getElementById('tp');
-  pe.textContent = fmt(p);
-  pe.style.color = p >= 0 ? '#2e7d32' : '#c62828';
-}
-
-function renderHistory() {
-  var month = document.getElementById('history-month').value;
-  var el = document.getElementById('history-list');
-  if (!month) { el.innerHTML = '<div class="no-data">選擇月份查看記錄</div>'; return; }
-  var list = records.filter(function(r){ return r.date && r.date.startsWith(month); });
-  if (!list.length) { el.innerHTML = '<div class="no-data">該月份無記錄</div>'; return; }
-  var byDate = {};
-  list.forEach(function(r){ if (!byDate[r.date]) byDate[r.date] = []; byDate[r.date].push(r); });
-  el.innerHTML = Object.keys(byDate).sort().reverse().map(function(d){
-    var inc = 0, exp = 0, settle = 0;
-    byDate[d].forEach(function(r){
-      if (r.type==='income') inc += incTotal(r);
-      else if (r.type==='settle') settle += r.amount||0;
-      else exp += r.amount||0;
-    });
-    var profit = inc - exp;
-    var SL = {linepay:'Line Pay', jkopay:'街口支付', easycard:'悠遊卡'};
-    var SC = {linepay:'#2196f3', jkopay:'#9c27b0', easycard:'#ff9800'};
-    var detailRows = byDate[d].map(function(r) {
-      var isImp = r.id && r.id.indexOf('imp_') === 0;
-      var impTag = isImp ? '<span style="font-size:10px;background:#e8eaf6;color:#3949ab;padding:1px 5px;border-radius:10px;margin-right:4px;">匯入</span>' : '';
-      if (r.type === 'income') {
-        var tags = payCats.filter(function(p){ return r.pays && r.pays[p.id]; }).map(function(p){
-          return '<span style="font-size:11px;background:' + p.color + '22;color:' + p.color + ';padding:2px 6px;border-radius:10px;margin-right:2px;">' + p.name + ' ' + fmt(r.pays[p.id]) + '</span>';
-        }).join('');
-        return '<tr><td>' + impTag + tags + (r.note ? '<div style="font-size:11px;color:#aaa;">' + r.note + '</div>' : '') + '</td>'
-          + '<td class="cf-in" style="text-align:right;">' + fmt(incTotal(r)) + '</td>'
-          + '<td style="text-align:right;white-space:nowrap;"><button style="background:none;border:none;cursor:pointer;color:#aaa;font-size:13px;padding:2px 4px;" data-id="' + r.id + '" onclick="copyRecord(this.dataset.id)" title="複製">📋</button><button style="background:none;border:none;cursor:pointer;color:#aaa;font-size:12px;padding:2px 4px;" data-id="' + r.id + '" onclick="openEditModal(this.dataset.id)">✏️</button><button class="del" data-id="' + r.id + '" onclick="deleteFromHistory(this.dataset.id)">✕</button></td></tr>';
-      } else if (r.type === 'settle') {
-        var sc = SC[r.cat]||'#607d8b'; var sl = SL[r.cat]||r.cat;
-        return '<tr><td><span style="font-size:11px;background:#e3f2fd;color:#1565c0;padding:2px 6px;border-radius:10px;margin-right:4px;">入帳</span>'
-          + '<span style="font-size:11px;background:' + sc + '22;color:' + sc + ';padding:2px 6px;border-radius:10px;">' + sl + '</span>'
-          + (r.note ? '<div style="font-size:11px;color:#aaa;">' + r.note + '</div>' : '') + '</td>'
-          + '<td class="cf-in" style="text-align:right;">' + fmt(r.amount) + '</td>'
-          + '<td style="text-align:right;white-space:nowrap;"><button style="background:none;border:none;cursor:pointer;color:#aaa;font-size:13px;padding:2px 4px;" data-id="' + r.id + '" onclick="copyRecord(this.dataset.id)" title="複製">📋</button><button style="background:none;border:none;cursor:pointer;color:#aaa;font-size:12px;padding:2px 4px;" data-id="' + r.id + '" onclick="openEditModal(this.dataset.id)">✏️</button><button class="del" data-id="' + r.id + '" onclick="deleteFromHistory(this.dataset.id)">✕</button></td></tr>';
-      } else {
-        var cat = expCats.find(function(e){ return e.id === r.cat; }) || {name:r.cat, color:'#888'};
-        var ncTag = r.noncash ? '<span style="font-size:10px;background:#f3e5f5;color:#7b1fa2;padding:1px 5px;border-radius:10px;margin-right:4px;">非現金</span>' : '';
-        return '<tr><td>' + impTag + ncTag + '<span style="font-size:11px;background:' + cat.color + '22;color:' + cat.color + ';padding:2px 6px;border-radius:10px;">' + cat.name + '</span>'
-          + (r.note ? '<div style="font-size:11px;color:#aaa;">' + r.note + '</div>' : '') + '</td>'
-          + '<td class="cf-out" style="text-align:right;">-' + fmt(r.amount) + '</td>'
-          + '<td style="text-align:right;white-space:nowrap;"><button style="background:none;border:none;cursor:pointer;color:#aaa;font-size:13px;padding:2px 4px;" data-id="' + r.id + '" onclick="copyRecord(this.dataset.id)" title="複製">📋</button><button style="background:none;border:none;cursor:pointer;color:#aaa;font-size:12px;padding:2px 4px;" data-id="' + r.id + '" onclick="openEditModal(this.dataset.id)">✏️</button><button class="del" data-id="' + r.id + '" onclick="deleteFromHistory(this.dataset.id)">✕</button></td></tr>';
-      }
-    }).join('');
-    return '<div class="day-block" id="day-' + d + '">'
-      + '<div class="day-header" data-date="' + d + '" onclick="toggleDay(this.dataset.date)">'
-      + '<span class="dh-left">' + d + '</span>'
-      + '<span class="dh-right">'
-      + '<span style="color:#2e7d32;">收 ' + fmt(inc) + '</span>'
-      + '<span style="color:#c62828;">支 ' + fmt(exp) + '</span>'
-      + '<span style="color:' + (profit>=0?'#2e7d32':'#c62828') + ';font-weight:600;">結 ' + fmt(profit) + '</span>'
-      + '<span style="color:#aaa;font-size:12px;">▼</span>'
-      + '</span></div>'
-      + '<div class="day-detail" id="detail-' + d + '">'
-      + '<table class="cf-table"><thead><tr><th>項目</th><th style="text-align:right;">金額</th><th></th></tr></thead><tbody>'
-      + detailRows
-      + '</tbody></table></div></div>';
-  }).join('');
-}
-
-function copyRecord(id) {
-  var r = records.find(function(rec){ return rec.id === id; });
-  if (!r) return;
-
-  // 建立複本
-  var now = new Date();
-  var today = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
-
-  var copy = JSON.parse(JSON.stringify(r));
-  copy.id = uid();
-  copy.date = today;
-
-  // 開啟編輯 Modal，預填複本資料
-  editingId = null; // 設為 null 表示新增，不是修改
-  copyingRecord = copy;
-
-  var body = '';
-  body += '<div style="background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:8px 12px;font-size:12px;color:#5d4037;margin-bottom:14px;">📋 複製自 ' + r.date + '，日期已改為今天，確認後儲存為新記錄</div>';
-  body += '<div class="fld" style="margin-bottom:12px;"><label style="font-size:12px;color:#666;">日期</label>'
-    + '<input type="date" id="edit-date" value="' + today + '" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;width:100%;"></div>';
-
-  if (copy.type === 'income') {
-    body += '<div style="font-size:12px;color:#666;margin-bottom:6px;">各支付方式金額</div>';
-    body += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">';
-    payCats.forEach(function(p){
-      body += '<div class="fld" style="margin-bottom:0;"><label style="font-size:12px;color:#666;">' + p.name + '</label>'
-        + '<input type="number" id="edit-pay-' + p.id + '" value="' + ((copy.pays&&copy.pays[p.id])||0) + '" min="0" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;"></div>';
-    });
-    body += '</div>';
-    body += '<div class="fld" style="margin-bottom:12px;"><label style="font-size:12px;color:#666;">收入類型</label>'
-      + '<select id="edit-intype" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;">'
-      + '<option value="operating"' + (copy.inType!=='nonoperating'?' selected':'') + '>營業收入</option>'
-      + '<option value="nonoperating"' + (copy.inType==='nonoperating'?' selected':'') + '>業外收入</option>'
-      + '</select></div>';
-  } else if (copy.type === 'expense') {
-    body += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">';
-    body += '<div class="fld" style="margin-bottom:0;"><label style="font-size:12px;color:#666;">類別</label>'
-      + '<select id="edit-cat" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;">'
-      + expCats.map(function(e){ return '<option value="' + e.id + '"' + (copy.cat===e.id?' selected':'') + '>' + e.name + '</option>'; }).join('')
-      + '</select></div>';
-    body += '<div class="fld" style="margin-bottom:0;"><label style="font-size:12px;color:#666;">金額</label>'
-      + '<input type="number" id="edit-amount" value="' + (copy.amount||0) + '" min="0" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;"></div>';
-    body += '</div>';
-    body += '<div class="fld" style="margin-bottom:12px;"><label style="font-size:12px;color:#666;">費用歸屬月</label>'
-      + '<input type="month" id="edit-accrual" value="' + (copy.accrual?String(copy.accrual).slice(0,7):today.slice(0,7)) + '" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;width:100%;"></div>';
-    body += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">'
-      + '<input type="checkbox" id="edit-noncash"' + (copy.noncash?' checked':'') + ' style="width:16px;height:16px;">'
-      + '<label for="edit-noncash" style="font-size:13px;color:#666;">非現金支出（不計入現金流）</label></div>';
-  } else {
-    body += '<div class="fld" style="margin-bottom:12px;"><label style="font-size:12px;color:#666;">金額</label>'
-      + '<input type="number" id="edit-amount" value="' + (copy.amount||0) + '" min="0" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;width:100%;"></div>';
-  }
-
-  body += '<div class="fld"><label style="font-size:12px;color:#666;">備註</label>'
-    + '<input type="text" id="edit-note" value="' + (copy.note||'') + '" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;width:100%;"></div>';
-
-  document.getElementById('edit-modal-body').innerHTML = body;
-  document.getElementById('edit-modal').style.display = 'block';
-}
-
-var copyingRecord = null;
-
-var editingId = null;
-
-function openEditModal(id) {
-  var r = records.find(function(rec){ return rec.id === id; });
-  if (!r) return;
-  editingId = id;
-
-  var body = '';
-  // 日期
-  body += '<div class="fld" style="margin-bottom:12px;"><label style="font-size:12px;color:#666;">日期</label>'
-    + '<input type="date" id="edit-date" value="' + (r.date||'') + '" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;width:100%;"></div>';
-
-  if (r.type === 'income') {
-    // 收入：各支付方式金額
-    body += '<div style="font-size:12px;color:#666;margin-bottom:6px;">各支付方式金額</div>';
-    body += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">';
-    payCats.forEach(function(p){
-      body += '<div class="fld" style="margin-bottom:0;"><label style="font-size:12px;color:#666;">' + p.name + '</label>'
-        + '<input type="number" id="edit-pay-' + p.id + '" value="' + ((r.pays&&r.pays[p.id])||0) + '" min="0" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;"></div>';
-    });
-    body += '</div>';
-    body += '<div class="fld" style="margin-bottom:12px;"><label style="font-size:12px;color:#666;">收入類型</label>'
-      + '<select id="edit-intype" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;">'
-      + '<option value="operating"' + (r.inType!=='nonoperating'?' selected':'') + '>營業收入</option>'
-      + '<option value="nonoperating"' + (r.inType==='nonoperating'?' selected':'') + '>業外收入</option>'
-      + '</select></div>';
-  } else if (r.type === 'expense') {
-    // 支出：類別、金額、歸屬月
-    body += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">';
-    body += '<div class="fld" style="margin-bottom:0;"><label style="font-size:12px;color:#666;">類別</label>'
-      + '<select id="edit-cat" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;">'
-      + expCats.map(function(e){ return '<option value="' + e.id + '"' + (r.cat===e.id?' selected':'') + '>' + e.name + '</option>'; }).join('')
-      + '</select></div>';
-    body += '<div class="fld" style="margin-bottom:0;"><label style="font-size:12px;color:#666;">金額</label>'
-      + '<input type="number" id="edit-amount" value="' + (r.amount||0) + '" min="0" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;"></div>';
-    body += '</div>';
-    body += '<div class="fld" style="margin-bottom:12px;"><label style="font-size:12px;color:#666;">費用歸屬月</label>'
-      + '<input type="month" id="edit-accrual" value="' + (r.accrual?String(r.accrual).slice(0,7):r.date.slice(0,7)) + '" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;width:100%;"></div>';
-    body += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">'
-      + '<input type="checkbox" id="edit-noncash"' + (r.noncash?' checked':'') + ' style="width:16px;height:16px;">'
-      + '<label for="edit-noncash" style="font-size:13px;color:#666;">非現金支出（不計入現金流）</label></div>';
-  } else {
-    // settle / deposit：金額
-    body += '<div class="fld" style="margin-bottom:12px;"><label style="font-size:12px;color:#666;">金額</label>'
-      + '<input type="number" id="edit-amount" value="' + (r.amount||0) + '" min="0" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;width:100%;"></div>';
-  }
-
-  // 備註
-  body += '<div class="fld"><label style="font-size:12px;color:#666;">備註</label>'
-    + '<input type="text" id="edit-note" value="' + (r.note||'') + '" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;width:100%;"></div>';
-
-  document.getElementById('edit-modal-body').innerHTML = body;
-  document.getElementById('edit-modal').style.display = 'block';
-}
-
-function closeEditModal() {
-  document.getElementById('edit-modal').style.display = 'none';
-  editingId = null;
-  copyingRecord = null;
-}
-
-function saveEdit() {
-  // 複製模式：新增一筆記錄
-  if (!editingId && copyingRecord) {
-    var copy = copyingRecord;
-    copy.date = document.getElementById('edit-date').value || copy.date;
-    copy.note = document.getElementById('edit-note').value.trim();
-    if (copy.type === 'income') {
-      payCats.forEach(function(p){
-        var el = document.getElementById('edit-pay-' + p.id);
-        if (el) { if (!copy.pays) copy.pays = {}; copy.pays[p.id] = parseFloat(el.value)||0; }
-      });
-      var itEl = document.getElementById('edit-intype');
-      if (itEl) copy.inType = itEl.value;
-    } else if (copy.type === 'expense') {
-      var catEl = document.getElementById('edit-cat');
-      var amtEl = document.getElementById('edit-amount');
-      var accEl = document.getElementById('edit-accrual');
-      var ncEl = document.getElementById('edit-noncash');
-      if (catEl) copy.cat = catEl.value;
-      if (amtEl) copy.amount = parseFloat(amtEl.value)||0;
-      if (accEl) copy.accrual = accEl.value;
-      if (ncEl) copy.noncash = ncEl.checked ? 1 : 0;
-    } else {
-      var amtEl2 = document.getElementById('edit-amount');
-      if (amtEl2) copy.amount = parseFloat(amtEl2.value)||0;
-    }
-    closeEditModal();
-    records.push(copy);
-    renderTodayList(); updateSum(); renderHistory();
-    apiPost({action:'addRecord', record:copy}, function(err, data){
-      if (err || !data.ok) { showToast('儲存失敗', false); records.pop(); return; }
-      showToast('✓ 複製記錄已儲存');
-    });
-    copyingRecord = null;
-    return;
-  }
-
-  if (!editingId) return;
-  var r = records.find(function(rec){ return rec.id === editingId; });
-  if (!r) return;
-
-  // 更新資料
-  var newDate = document.getElementById('edit-date').value;
-  if (newDate) r.date = newDate;
-  r.note = document.getElementById('edit-note').value.trim();
-
-  if (r.type === 'income') {
-    payCats.forEach(function(p){
-      var el = document.getElementById('edit-pay-' + p.id);
-      if (el) { if (!r.pays) r.pays = {}; r.pays[p.id] = parseFloat(el.value)||0; }
-    });
-    var inTypeEl = document.getElementById('edit-intype');
-    if (inTypeEl) r.inType = inTypeEl.value;
-  } else if (r.type === 'expense') {
-    var catEl = document.getElementById('edit-cat');
-    var amtEl = document.getElementById('edit-amount');
-    var accEl = document.getElementById('edit-accrual');
-    var ncEl = document.getElementById('edit-noncash');
-    if (catEl) r.cat = catEl.value;
-    if (amtEl) r.amount = parseFloat(amtEl.value)||0;
-    if (accEl) r.accrual = accEl.value;
-    if (ncEl) r.noncash = ncEl.checked ? 1 : 0;
-  } else {
-    var amtEl2 = document.getElementById('edit-amount');
-    if (amtEl2) r.amount = parseFloat(amtEl2.value)||0;
-  }
-
-  closeEditModal();
-  renderHistory();
-  renderTodayList();
-  updateSum();
-
-  // 先刪後加
-  apiPost({action:'deleteRecord', id:r.id}, function(err) {
-    apiPost({action:'addRecord', record:r}, function(err2, data){
-      if (err2 || !data || !data.ok) { showToast('儲存失敗，請重試', false); return; }
-      showToast('✓ 修改已儲存');
-    });
-  });
-}
-
-function toggleDay(d) {
-  var el = document.getElementById('detail-' + d);
-  if (el) el.classList.toggle('open');
-}
-
-function deleteFromHistory(id) {
-  if (!confirm('確定刪除？')) return;
-  var backup = records.slice();
-  records = records.filter(function(r){ return r.id !== id; });
-  renderHistory();
-  renderTodayList();
-  updateSum();
-  apiPost({action:'deleteRecord', id:id}, function(err, data){
-    if (err || !data.ok) {
-      showToast('刪除失敗，請重試', false);
-      records = backup; renderHistory(); return;
-    }
-    showToast('✓ 已刪除');
-  });
-}
-
-function renderSummary() {
-  var month = document.getElementById('summary-month').value;
-  var el = document.getElementById('summary-content');
-  // 根據月份載入對應期初值
-  if (month) {
-    var ce = document.getElementById('opening-cash');
-    var be = document.getElementById('opening-bank');
-    var cashKey = 'opening_cash_' + month;
-    var bankKey = 'opening_bank_' + month;
-    var sc = window._settingsCache || {};
-    // 優先用月份專屬值，否則用通用值，否則清空
-    if (ce) ce.value = (sc[cashKey] !== undefined && sc[cashKey] !== '') ? sc[cashKey] : (sc['openingCash'] || '0');
-    if (be) be.value = (sc[bankKey] !== undefined && sc[bankKey] !== '') ? sc[bankKey] : (sc['openingBank'] || '0');
-    updateOpeningTotal();
-  }
-  if (!month) { el.innerHTML = '<div class="no-data">選擇月份</div>'; return; }
-  var list = records.filter(function(r){ return r.date && r.date.startsWith(month); });
-  if (!list.length) { el.innerHTML = '<div class="no-data">該月份無記錄</div>'; return; }
-  var tInc=0, tExp=0, pT={}, eT={};
-  payCats.forEach(function(p){ pT[p.id]=0; });
-  expCats.forEach(function(e){ eT[e.id]=0; });
-  list.forEach(function(r){
-    if (r.type==='income') {
-      payCats.forEach(function(p){ var v=(r.pays&&r.pays[p.id])||0; pT[p.id]+=v; tInc+=v; });
-    } else if (r.type==='expense' && !r.noncash) { eT[r.cat]=(eT[r.cat]||0)+(r.amount||0); tExp+=r.amount||0; }
-    // settle/deposit/noncash 不算在收支統計
-  });
-  var profit = tInc - tExp;
-  el.innerHTML =
-    '<div class="sgrid" style="margin-bottom:12px;">'
-    + '<div class="scard"><div class="lbl">總收入</div><div class="val" style="color:#2e7d32;">' + fmt(tInc) + '</div></div>'
-    + '<div class="scard"><div class="lbl">總支出</div><div class="val" style="color:#c62828;">' + fmt(tExp) + '</div></div>'
-    + '<div class="scard"><div class="lbl">月結餘</div><div class="val" style="color:' + (profit>=0?'#2e7d32':'#c62828') + ';">' + fmt(profit) + '</div></div></div>'
-    + '<div class="block" style="margin-bottom:12px;"><h3 style="margin-bottom:10px;">收入拆分</h3>'
-    + payCats.map(function(p){
-        return '<div class="drow"><span style="display:flex;align-items:center;gap:6px;"><span style="width:9px;height:9px;border-radius:50%;background:' + p.color + ';display:inline-block;"></span>' + p.name + '</span><span>' + fmt(pT[p.id]||0) + '</span></div>';
-      }).join('')
-    + '<div class="drow" style="font-weight:600;margin-top:4px;"><span>合計</span><span style="color:#2e7d32;">' + fmt(tInc) + '</span></div></div>'
-    + '<div class="block"><h3 style="margin-bottom:10px;">支出拆分</h3>'
-    + expCats.map(function(e){
-        return '<div class="drow"><span style="display:flex;align-items:center;gap:6px;"><span style="width:9px;height:9px;border-radius:50%;background:' + e.color + ';display:inline-block;"></span>' + e.name + '</span><span>' + fmt(eT[e.id]||0) + '</span></div>';
-      }).join('')
-    + '<div class="drow" style="font-weight:600;margin-top:4px;"><span>合計</span><span style="color:#c62828;">' + fmt(tExp) + '</span></div></div>';
-
-  // 入帳統計
-  var SL = {linepay:'Line Pay', jkopay:'街口支付', easycard:'悠遊卡'};
-  var SC = {linepay:'#2196f3', jkopay:'#9c27b0', easycard:'#ff9800'};
-  var settleList = list.filter(function(r){ return r.type === 'settle'; });
-  if (settleList.length) {
-    var sT = {linepay:0, jkopay:0, easycard:0};
-    settleList.forEach(function(r){ sT[r.cat] = (sT[r.cat]||0) + r.amount; });
-    var totalSettle = settleList.reduce(function(s,r){ return s+r.amount; }, 0);
-    el.innerHTML += '<div class="block" style="margin-top:12px;border-left:3px solid #1565c0;">'
-      + '<h3 style="margin-bottom:10px;">行動支付入帳</h3>'
-      + Object.keys(sT).filter(function(k){ return sT[k]>0; }).map(function(k){
-          return '<div class="drow"><span style="display:flex;align-items:center;gap:6px;">'
-            + '<span style="width:9px;height:9px;border-radius:50%;background:' + SC[k] + ';display:inline-block;"></span>'
-            + SL[k] + '</span><span>' + fmt(sT[k]) + '</span></div>';
-        }).join('')
-      + '<div class="drow" style="font-weight:600;margin-top:4px;"><span>合計入帳</span><span style="color:#1565c0;">' + fmt(totalSettle) + '</span></div>'
-      + '</div>';
-  }
-
-  // ── 現金流 ──
-  var opening = parseFloat(document.getElementById('opening-cash').value) || 0;
-  var openingBank = parseFloat(document.getElementById('opening-bank').value) || 0;
-
-  var byDate2 = {};
-  list.forEach(function(r){ if (!byDate2[r.date]) byDate2[r.date]=[]; byDate2[r.date].push(r); });
-  var dates = Object.keys(byDate2).sort();
-
-  // 行動支付未入帳
-  var mobileSales = 0, mobileSettled = 0;
-  list.forEach(function(r){
-    if (r.type === 'income') {
-      payCats.filter(function(p){ return p.id !== 'cash'; }).forEach(function(p){
-        mobileSales += (r.pays && r.pays[p.id]) || 0;
-      });
-    }
-    if (r.type === 'settle') mobileSettled += r.amount || 0;
-  });
-  var mobileUnsettle = mobileSales - mobileSettled;
-
-  // 每日可用餘額流水
-  var runBal = opening + openingBank;
-  var cfRows = dates.map(function(d){
-    var dayIn=0, dayExp=0, dayTransferOut=0;
-    byDate2[d].forEach(function(r){
-      if (r.type === 'income') {
-        // 只有現金和匯款計入現金流，行動支付等入帳時才計
-        var cashAmt = (r.pays && r.pays['cash']) || 0;
-        var transferAmt = 0;
-        payCats.forEach(function(p){
-          if (p.id !== 'cash' && p.id !== 'linepay' && p.id !== 'jkopay' && p.id !== 'easycard') {
-            transferAmt += (r.pays && r.pays[p.id]) || 0;
-          }
-        });
-        dayIn += cashAmt + transferAmt;
-      } else if (r.type === 'settle') {
-        dayIn += r.amount || 0;
-      } else if (r.type === 'deposit') {
-        if (r.cat === 'transfer_in') dayIn += r.amount || 0;
-        else if (r.cat === 'transfer_out') dayTransferOut += r.amount || 0;
-      } else if (r.type === 'expense' && !r.noncash) {
-        dayExp += r.amount || 0;
-      }
-    });
-    runBal += dayIn - dayExp - dayTransferOut;
-    return '<tr>'
-      + '<td>' + d.slice(5) + '</td>'
-      + '<td class="cf-in" style="text-align:right;">' + (dayIn>0?fmt(dayIn):'-') + '</td>'
-      + '<td class="cf-out" style="text-align:right;">' + (dayExp>0?fmt(dayExp):'-') + '</td>'
-      + '<td class="cf-bal" style="text-align:right;color:' + (runBal>=0?'#2e7d32':'#c62828') + ';">' + fmt(runBal) + '</td>'
-      + '</tr>';
-  }).join('');
-
-  var closingBal = runBal;
-
-  el.innerHTML += '<div class="block" style="margin-top:12px;border-left:3px solid #388e3c;">'
-    + '<h3 style="margin-bottom:12px;">現金流</h3>'
-    + '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px;">'
-    + '<div class="scard"><div class="lbl">期初可用餘額</div><div style="font-size:16px;font-weight:600;">' + fmt(opening+openingBank) + '</div></div>'
-    + '<div class="scard"><div class="lbl">期末可用餘額</div><div style="font-size:16px;font-weight:600;color:' + (closingBal>=0?'#2e7d32':'#c62828') + ';">' + fmt(closingBal) + '</div></div>'
-    + '<div class="scard"><div class="lbl">待入帳</div><div style="font-size:16px;font-weight:600;color:#e65100;">' + fmt(mobileUnsettle) + '</div></div>'
-    + '</div>'
-    + '<div style="overflow-x:auto;">'
-    + '<table class="cf-table"><thead><tr>'
-    + '<th>日期</th><th style="text-align:right;">收入</th><th style="text-align:right;">支出</th><th style="text-align:right;">可用餘額</th>'
-    + '</tr></thead><tbody>' + cfRows + '</tbody></table>'
-    + '</div></div>';
-}
-
-function updateOpeningTotal() {
-  var cash = parseFloat(document.getElementById('opening-cash').value) || 0;
-  var bank = parseFloat(document.getElementById('opening-bank').value) || 0;
-  var el = document.getElementById('opening-total');
-  if (el) el.textContent = fmt(cash + bank);
-}
-
-function renderColorRow(cid, sel, type) {
-  var el = document.getElementById(cid);
-  el.innerHTML = COLORS.map(function(c){
-    return '<div class="cdot-sel' + (c===sel?' on':'') + '" style="background:' + c + ';" data-color="' + c + '" data-type="' + type + '"></div>';
-  }).join('');
-  el.querySelectorAll('.cdot-sel').forEach(function(dot){
-    dot.addEventListener('click', function(){
-      var c = this.getAttribute('data-color');
-      var t = this.getAttribute('data-type');
-      if (t === 'pay') setPayColor(c);
-      else setExpColor(c);
-    });
-  });
-}
-function setPayColor(c) { selPC = c; renderColorRow('pay-color-row', selPC, 'pay'); }
-function setExpColor(c) { selEC = c; renderColorRow('exp-color-row', selEC, 'exp'); }
-
-function renderSettings() {
-  var pEl = document.getElementById('pay-cat-list');
-  pEl.innerHTML = payCats.length ? payCats.map(function(cat,i){
-    return '<div class="cat-item"><div class="cdot" style="background:' + cat.color + ';"></div>'
-      + '<span class="cname">' + cat.name + '</span>'
-      + '<button class="cedit" data-type="pay" data-idx="' + i + '">改名</button>'
-      + '<button class="cdel" data-type="pay" data-idx="' + i + '">✕</button></div>';
-  }).join('') : '<div style="font-size:13px;color:#aaa;padding:8px 0;">尚無項目</div>';
-  var eEl = document.getElementById('exp-cat-list');
-  eEl.innerHTML = expCats.length ? expCats.map(function(cat,i){
-    return '<div class="cat-item"><div class="cdot" style="background:' + cat.color + ';"></div>'
-      + '<span class="cname">' + cat.name + '</span>'
-      + '<button class="cedit" data-type="exp" data-idx="' + i + '">改名</button>'
-      + '<button class="cdel" data-type="exp" data-idx="' + i + '">✕</button></div>';
-  }).join('') : '<div style="font-size:13px;color:#aaa;padding:8px 0;">尚無項目</div>';
-  pEl.querySelectorAll('.cedit').forEach(function(b){ b.addEventListener('click', function(){ editCat(this.dataset.type, parseInt(this.dataset.idx)); }); });
-  pEl.querySelectorAll('.cdel').forEach(function(b){ b.addEventListener('click', function(){ delCat(this.dataset.type, parseInt(this.dataset.idx)); }); });
-  eEl.querySelectorAll('.cedit').forEach(function(b){ b.addEventListener('click', function(){ editCat(this.dataset.type, parseInt(this.dataset.idx)); }); });
-  eEl.querySelectorAll('.cdel').forEach(function(b){ b.addEventListener('click', function(){ delCat(this.dataset.type, parseInt(this.dataset.idx)); }); });
-  renderColorRow('pay-color-row', selPC, 'pay');
-  renderColorRow('exp-color-row', selEC, 'exp');
-}
-
-function editCat(type, idx) {
-  var cats = (type==='pay') ? payCats : expCats;
-  var n = prompt('修改名稱：', cats[idx].name);
-  if (n && n.trim()) { cats[idx].name = n.trim(); type==='pay'?saveP():saveE(); renderSettings(); renderPayInputs(); renderExpSelect(); }
-}
-function delCat(type, idx) {
-  var cats = (type==='pay') ? payCats : expCats;
-  if (!confirm('確定刪除「' + cats[idx].name + '」？')) return;
-  cats.splice(idx, 1); type==='pay'?saveP():saveE(); renderSettings(); renderPayInputs(); renderExpSelect();
-}
-function addPayCat() {
-  var n = document.getElementById('new-pay-name').value.trim(); if (!n) { alert('請輸入名稱'); return; }
-  payCats.push({id:uid(), name:n, color:selPC}); saveP();
-  document.getElementById('new-pay-name').value = '';
-  renderSettings(); renderPayInputs();
-}
-function addExpCat() {
-  var n = document.getElementById('new-exp-name').value.trim(); if (!n) { alert('請輸入名稱'); return; }
-  expCats.push({id:uid(), name:n, color:selEC}); saveE();
-  document.getElementById('new-exp-name').value = '';
-  renderSettings(); renderExpSelect();
-}
-
-// ── 查詢 ──
-var searchTabMode = 'month';
-
-function switchSearchTab(mode) {
-  searchTabMode = mode;
-  document.getElementById('sq-month-panel').style.display = mode==='month' ? 'block' : 'none';
-  document.getElementById('sq-range-panel').style.display = mode==='range' ? 'block' : 'none';
-  var btnM = document.getElementById('sq-tab-month');
-  var btnR = document.getElementById('sq-tab-range');
-  btnM.style.background = mode==='month' ? '#222' : '#fff';
-  btnM.style.color = mode==='month' ? '#fff' : '#888';
-  btnM.style.borderColor = mode==='month' ? '#222' : '#ddd';
-  btnR.style.background = mode==='range' ? '#222' : '#fff';
-  btnR.style.color = mode==='range' ? '#fff' : '#888';
-  btnR.style.borderColor = mode==='range' ? '#222' : '#ddd';
-}
-
-function initSearch() {
-  // 更新類別下拉
-  var catSel = document.getElementById('sq-cat');
-  var type = document.getElementById('sq-type').value;
-  catSel.innerHTML = '<option value="all">全部類別</option>';
-  if (type === 'expense' || type === 'all') {
-    expCats.forEach(function(e) {
-      catSel.innerHTML += '<option value="exp-' + e.id + '">' + e.name + '</option>';
-    });
-  }
-  if (type === 'income' || type === 'all') {
-    payCats.forEach(function(p) {
-      catSel.innerHTML += '<option value="pay-' + p.id + '">' + p.name + '</option>';
-    });
-  }
-}
-
-document.addEventListener('change', function(e) {
-  if (e.target.id === 'sq-type') initSearch();
-});
-
-function runSearch() {
-  var type = document.getElementById('sq-type').value;
-  var cat = document.getElementById('sq-cat').value;
-  var el = document.getElementById('search-result');
-
-  // 篩選日期範圍
-  var filtered = records.filter(function(r) {
-    if (!r.date) return false;
-    if (searchTabMode === 'month') {
-      var month = document.getElementById('sq-month').value;
-      if (!month) { el.innerHTML = '<div class="no-data">請選擇月份</div>'; return false; }
-      return r.date.startsWith(month);
-    } else {
-      var start = document.getElementById('sq-start').value;
-      var end = document.getElementById('sq-end').value;
-      if (!start || !end) { el.innerHTML = '<div class="no-data">請選擇日期範圍</div>'; return false; }
-      return r.date >= start && r.date <= end;
-    }
-  });
-
-  if (!filtered.length) { el.innerHTML = '<div class="no-data">查無資料</div>'; return; }
-
-  // 篩選類型
-  if (type !== 'all') filtered = filtered.filter(function(r){ return r.type === type; });
-
-  // 篩選類別
-  if (cat !== 'all') {
-    if (cat.startsWith('exp-')) {
-      var catId = cat.slice(4);
-      filtered = filtered.filter(function(r){ return r.type==='expense' && r.cat===catId; });
-    } else if (cat.startsWith('pay-')) {
-      var payId = cat.slice(4);
-      filtered = filtered.filter(function(r){ return r.type==='income' && r.pays && r.pays[payId]; });
-    }
-  }
-
-  if (!filtered.length) { el.innerHTML = '<div class="no-data">查無符合條件的資料</div>'; return; }
-
-  // 排序：日期
-  filtered.sort(function(a,b){ return a.date > b.date ? 1 : -1; });
-
-  // 計算合計
-  var totalInc = 0, totalExp = 0, totalOther = 0;
-
-  var rows = filtered.map(function(r) {
-    var isImp = r.id && r.id.indexOf('imp_') === 0;
-    var impTag = isImp ? '<span style="font-size:10px;background:#e8eaf6;color:#3949ab;padding:1px 5px;border-radius:10px;margin-right:4px;">匯入</span>' : '';
-
-    if (r.type === 'income') {
-      var total = incTotal(r);
-      totalInc += total;
-      var tags = payCats.filter(function(p){ return r.pays&&r.pays[p.id]; }).map(function(p){
-        return '<span style="font-size:11px;background:'+p.color+'22;color:'+p.color+';padding:2px 6px;border-radius:10px;margin-right:2px;">'+p.name+' '+fmt(r.pays[p.id])+'</span>';
-      }).join('');
-      return '<tr style="cursor:pointer;" onclick="openEditModal(\''+r.id+'\')" title="點擊編輯"><td style="padding:8px 10px;font-size:12px;color:#888;">'+r.date+'</td>'
-        + '<td style="padding:8px 10px;">'+impTag+tags+(r.note?'<div style="font-size:11px;color:#aaa;">'+r.note+'</div>':'')+'</td>'
-        + '<td style="padding:8px 10px;text-align:right;color:#2e7d32;font-weight:500;">'+fmt(total)+'</td></tr>';
-    } else if (r.type === 'expense') {
-      totalExp += r.amount||0;
-      var cat2 = expCats.find(function(e){ return e.id===r.cat; })||{name:r.cat,color:'#888'};
-      var ncTag = r.noncash ? '<span style="font-size:10px;background:#f3e5f5;color:#7b1fa2;padding:1px 5px;border-radius:10px;margin-right:4px;">非現金</span>' : '';
-      var accrualDisplay = r.accrual ? String(r.accrual).slice(0,7) : r.date.slice(0,7);
-      var accTag = (accrualDisplay && accrualDisplay !== r.date.slice(0,7)) ? '<span style="font-size:10px;background:#fff3e0;color:#e65100;padding:1px 5px;border-radius:10px;margin-left:4px;">歸'+accrualDisplay+'</span>' : '';
-      return '<tr style="cursor:pointer;" onclick="openEditModal(\''+r.id+'\')" title="點擊編輯"><td style="padding:8px 10px;font-size:12px;color:#888;">'+r.date+'</td>'
-        + '<td style="padding:8px 10px;">'+impTag+ncTag+'<span style="font-size:11px;background:'+cat2.color+'22;color:'+cat2.color+';padding:2px 6px;border-radius:10px;">'+cat2.name+'</span>'+accTag+(r.note?'<div style="font-size:11px;color:#aaa;">'+r.note+'</div>':'')+'</td>'
-        + '<td style="padding:8px 10px;text-align:right;color:#c62828;font-weight:500;">-'+fmt(r.amount||0)+'</td></tr>';
-    } else if (r.type === 'settle') {
-      totalOther += r.amount||0;
-      var SL2={linepay:'Line Pay',jkopay:'街口支付',easycard:'悠遊卡'};
-      var SC2={linepay:'#2196f3',jkopay:'#9c27b0',easycard:'#ff9800'};
-      return '<tr style="cursor:pointer;" onclick="openEditModal(\''+r.id+'\')" title="點擊編輯"><td style="padding:8px 10px;font-size:12px;color:#888;">'+r.date+'</td>'
-        + '<td style="padding:8px 10px;"><span style="font-size:11px;background:#e3f2fd;color:#1565c0;padding:2px 6px;border-radius:10px;margin-right:4px;">入帳</span>'
-        + '<span style="font-size:11px;background:'+(SC2[r.cat]||'#888')+'22;color:'+(SC2[r.cat]||'#888')+';padding:2px 6px;border-radius:10px;">'+(SL2[r.cat]||r.cat)+'</span>'
-        + (r.note?'<div style="font-size:11px;color:#aaa;">'+r.note+'</div>':'')+'</td>'
-        + '<td style="padding:8px 10px;text-align:right;color:#1565c0;font-weight:500;">'+fmt(r.amount||0)+'</td></tr>';
-    } else if (r.type === 'deposit') {
-      var DL2={cash:'現金存入',transfer_in:'匯款收入',transfer_out:'匯款支出'};
-      var isOut = r.cat==='transfer_out';
-      if (isOut) totalExp += r.amount||0; else totalOther += r.amount||0;
-      return '<tr style="cursor:pointer;" onclick="openEditModal(\''+r.id+'\')" title="點擊編輯"><td style="padding:8px 10px;font-size:12px;color:#888;">'+r.date+'</td>'
-        + '<td style="padding:8px 10px;"><span style="font-size:11px;background:#ede7f6;color:#5c6bc0;padding:2px 6px;border-radius:10px;">'+(DL2[r.cat]||r.cat)+'</span>'
-        + (r.note?'<div style="font-size:11px;color:#aaa;">'+r.note+'</div>':'')+'</td>'
-        + '<td style="padding:8px 10px;text-align:right;color:'+(isOut?'#c62828':'#5c6bc0')+';font-weight:500;">'+(isOut?'-':'')+fmt(r.amount||0)+'</td></tr>';
-    }
-    return '';
-  }).join('');
-
-  // 合計列
-  var summaryHtml = '<div style="display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap;">';
-  if (totalInc) summaryHtml += '<div class="scard" style="flex:1;min-width:100px;"><div class="lbl">收入合計</div><div style="font-size:16px;font-weight:600;color:#2e7d32;">'+fmt(totalInc)+'</div></div>';
-  if (totalExp) summaryHtml += '<div class="scard" style="flex:1;min-width:100px;"><div class="lbl">支出合計</div><div style="font-size:16px;font-weight:600;color:#c62828;">'+fmt(totalExp)+'</div></div>';
-  if (totalOther) summaryHtml += '<div class="scard" style="flex:1;min-width:100px;"><div class="lbl">其他合計</div><div style="font-size:16px;font-weight:600;color:#1565c0;">'+fmt(totalOther)+'</div></div>';
-  summaryHtml += '<div class="scard" style="flex:1;min-width:100px;"><div class="lbl">筆數</div><div style="font-size:16px;font-weight:600;">'+filtered.length+'</div></div>';
-  summaryHtml += '</div>';
-
-  el.innerHTML = summaryHtml
-    + '<div class="lblock"><table style="width:100%;border-collapse:collapse;">'
-    + '<thead><tr style="background:#f5f4f0;">'
-    + '<th style="padding:8px 10px;text-align:left;font-size:12px;color:#666;font-weight:500;">日期</th>'
-    + '<th style="padding:8px 10px;text-align:left;font-size:12px;color:#666;font-weight:500;">項目</th>'
-    + '<th style="padding:8px 10px;text-align:right;font-size:12px;color:#666;font-weight:500;">金額</th>'
-    + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
-}
-
-// ── 應付帳款 ──
-var payables = [];
-var payableFilter = 'unpaid';
-var payingId = null;
-
-function initPayable() {
-  // 填入費用類別選單
-  var sel = document.getElementById('pay-cat');
-  if (sel) {
-    sel.innerHTML = expCats.map(function(e){
-      return '<option value="' + e.id + '">' + e.name + '</option>';
-    }).join('');
-  }
-  // 設今天為預設日期
-  var today = new Date();
-  var td = today.getFullYear() + '-' + String(today.getMonth()+1).padStart(2,'0') + '-' + String(today.getDate()).padStart(2,'0');
-  var dateEl = document.getElementById('pay-date');
-  var dueEl = document.getElementById('pay-due');
-  if (dateEl && !dateEl.value) dateEl.value = td;
-  if (dueEl && !dueEl.value) dueEl.value = td;
-  loadPayables();
-}
-
-function loadPayables() {
-  apiGet({action:'getPayables'}, function(err, data) {
-    if (err || !data.ok) { document.getElementById('payable-list').innerHTML = '<div class="no-data">載入失敗</div>'; return; }
-    payables = data.data || [];
-    renderPayables();
-    renderPayableStat();
-  });
-}
-
-function renderPayableStat() {
-  var month = document.getElementById('payable-stat-month') ? document.getElementById('payable-stat-month').value : '';
-  var el = document.getElementById('payable-stat');
-  if (!el) return;
-  if (!month) { el.innerHTML = '<div class="empty" style="padding:12px;">請選擇月份</div>'; return; }
-
-  // 篩選該月的應付帳款（以收貨日期為準）
-  var list = payables.filter(function(p) {
-    return p.date && p.date.startsWith(month);
-  });
-
-  if (!list.length) {
-    el.innerHTML = '<div class="empty" style="padding:12px;">' + month + ' 無應付帳款記錄</div>';
-    return;
-  }
-
-  // 按廠商分組
-  var vendors = {};
-  list.forEach(function(p) {
-    var v = p.vendor || '未知廠商';
-    if (!vendors[v]) vendors[v] = { paid: 0, unpaid: 0, paidCount: 0, unpaidCount: 0 };
-    if (p.status === 'paid') {
-      vendors[v].paid += p.amount || 0;
-      vendors[v].paidCount++;
-    } else {
-      vendors[v].unpaid += p.amount || 0;
-      vendors[v].unpaidCount++;
-    }
-  });
-
-  var totalPaid = list.filter(function(p){ return p.status==='paid'; }).reduce(function(s,p){ return s+(p.amount||0); }, 0);
-  var totalUnpaid = list.filter(function(p){ return p.status!=='paid'; }).reduce(function(s,p){ return s+(p.amount||0); }, 0);
-
-  var vendorKeys = Object.keys(vendors).sort();
-
-  var rows = vendorKeys.map(function(v) {
-    var d = vendors[v];
-    return '<tr>'
-      + '<td style="padding:9px 12px;font-weight:500;">' + v + '</td>'
-      + '<td style="padding:9px 12px;text-align:right;color:#2e7d32;">'
-      + (d.paid > 0 ? fmt(d.paid) + '<span style="font-size:10px;color:#aaa;margin-left:4px;">×' + d.paidCount + '</span>' : '-')
-      + '</td>'
-      + '<td style="padding:9px 12px;text-align:right;color:#c62828;">'
-      + (d.unpaid > 0 ? fmt(d.unpaid) + '<span style="font-size:10px;color:#aaa;margin-left:4px;">×' + d.unpaidCount + '</span>' : '-')
-      + '</td>'
-      + '<td style="padding:9px 12px;text-align:right;font-weight:600;">' + fmt(d.paid + d.unpaid) + '</td>'
-      + '</tr>';
-  }).join('');
-
-  el.innerHTML = '<table style="width:100%;border-collapse:collapse;font-size:13px;">'
-    + '<thead><tr style="background:#f5f4f0;">'
-    + '<th style="padding:8px 12px;text-align:left;font-weight:500;font-size:12px;color:#666;">廠商</th>'
-    + '<th style="padding:8px 12px;text-align:right;font-weight:500;font-size:12px;color:#2e7d32;">已付</th>'
-    + '<th style="padding:8px 12px;text-align:right;font-weight:500;font-size:12px;color:#c62828;">未付</th>'
-    + '<th style="padding:8px 12px;text-align:right;font-weight:500;font-size:12px;color:#666;">合計</th>'
-    + '</tr></thead>'
-    + '<tbody>' + rows + '</tbody>'
-    + '<tfoot><tr style="border-top:2px solid #e8e6e0;background:#fafafa;">'
-    + '<td style="padding:9px 12px;font-weight:600;">合計</td>'
-    + '<td style="padding:9px 12px;text-align:right;font-weight:600;color:#2e7d32;">' + fmt(totalPaid) + '</td>'
-    + '<td style="padding:9px 12px;text-align:right;font-weight:600;color:#c62828;">' + fmt(totalUnpaid) + '</td>'
-    + '<td style="padding:9px 12px;text-align:right;font-weight:600;">' + fmt(totalPaid + totalUnpaid) + '</td>'
-    + '</tr></tfoot>'
-    + '</table>';
-}
-
-function filterPayable(f) {
-  payableFilter = f;
-  document.getElementById('pf-unpaid').style.background = f==='unpaid' ? '#c62828' : '#fff';
-  document.getElementById('pf-unpaid').style.color = f==='unpaid' ? '#fff' : '#888';
-  document.getElementById('pf-unpaid').style.borderColor = f==='unpaid' ? '#c62828' : '#ddd';
-  document.getElementById('pf-all').style.background = f==='all' ? '#222' : '#fff';
-  document.getElementById('pf-all').style.color = f==='all' ? '#fff' : '#888';
-  document.getElementById('pf-all').style.borderColor = f==='all' ? '#222' : '#ddd';
-  renderPayables();
-}
-
-function renderPayables() {
-  var list = payableFilter === 'unpaid'
-    ? payables.filter(function(p){ return p.status !== 'paid'; })
-    : payables;
-
-  var today = new Date().toISOString().slice(0,10);
-
-  // 統計
-  var unpaidList = payables.filter(function(p){ return p.status !== 'paid'; });
-  var totalUnpaid = unpaidList.reduce(function(s,p){ return s + (p.amount||0); }, 0);
-  var overdue = unpaidList.filter(function(p){ return p.dueDate && p.dueDate < today; })
-    .reduce(function(s,p){ return s + (p.amount||0); }, 0);
-
-  // 廠商分組統計
-  var vendorTotals = {};
-  unpaidList.forEach(function(p) {
-    var v = p.vendor || '未知廠商';
-    vendorTotals[v] = (vendorTotals[v] || 0) + (p.amount || 0);
-  });
-  var vendorKeys = Object.keys(vendorTotals).sort();
-  var vendorHtml = vendorKeys.length ? vendorKeys.map(function(v){
-    return '<div style="display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:0.5px solid #f0ede8;">'
-      + '<span>' + v + '</span><span style="font-weight:500;color:#c62828;">' + fmt(vendorTotals[v]) + '</span></div>';
-  }).join('') : '<div style="font-size:13px;color:#aaa;">無未結清</div>';
-
-  document.getElementById('payable-summary').innerHTML =
-    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">'
-    + '<div class="scard"><div class="lbl">未結清總額</div><div style="font-size:18px;font-weight:600;color:#c62828;">' + fmt(totalUnpaid) + '</div></div>'
-    + '<div class="scard"><div class="lbl">逾期未付</div><div style="font-size:18px;font-weight:600;color:#e65100;">' + fmt(overdue) + '</div></div>'
-    + '</div>'
-    + '<div class="block" style="margin-bottom:12px;padding:12px 14px;">'
-    + '<div style="font-size:12px;font-weight:600;color:#888;margin-bottom:8px;">各廠商未結清</div>'
-    + vendorHtml
-    + '</div>';
-
-  if (!list.length) {
-    document.getElementById('payable-list').innerHTML = '<div class="no-data">' + (payableFilter==='unpaid'?'無未結清項目':'無記錄') + '</div>';
-    return;
-  }
-
-  list.sort(function(a,b){ return (a.dueDate||'') > (b.dueDate||'') ? 1 : -1; });
-
-  document.getElementById('payable-list').innerHTML = list.map(function(p) {
-    var isPaid = p.status === 'paid';
-    var isOverdue = !isPaid && p.dueDate && p.dueDate < today;
-    var cat = expCats.find(function(e){ return e.id === p.cat; }) || {name:p.cat, color:'#888'};
-    var statusTag = isPaid
-      ? '<span style="font-size:11px;background:#e8f5e9;color:#2e7d32;padding:2px 8px;border-radius:10px;">已付</span>'
-      : isOverdue
-        ? '<span style="font-size:11px;background:#ffebee;color:#c62828;padding:2px 8px;border-radius:10px;">逾期</span>'
-        : '<span style="font-size:11px;background:#fff8e1;color:#f57c00;padding:2px 8px;border-radius:10px;">未付</span>';
-
-    return '<div class="block" style="margin-bottom:10px;' + (isOverdue?'border-left:3px solid #c62828;':'') + '">'
-      + '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">'
-      + '<div><span style="font-weight:600;font-size:14px;">' + (p.vendor||'-') + '</span>&nbsp;&nbsp;' + statusTag + '</div>'
-      + '<span style="font-size:16px;font-weight:600;color:' + (isPaid?'#888':'#c62828') + ';">' + fmt(p.amount||0) + '</span>'
-      + '</div>'
-      + '<div style="display:flex;gap:16px;font-size:12px;color:#888;margin-bottom:8px;">'
-      + '<span>收貨 ' + (p.date||'-') + '</span>'
-      + '<span>應付 ' + (p.dueDate||'-') + '</span>'
-      + '<span style="background:' + cat.color + '22;color:' + cat.color + ';padding:1px 6px;border-radius:8px;">' + cat.name + '</span>'
-      + '</div>'
-      + (p.note ? '<div style="font-size:12px;color:#aaa;margin-bottom:8px;">' + p.note + '</div>' : '')
-      + (isPaid ? '<div style="font-size:12px;color:#aaa;">付款日：' + (p.paidDate||'-') + '</div>' : '')
-      + (!isPaid ? '<div style="display:flex;gap:8px;margin-top:8px;">'
-          + '<button data-id="' + p.id + '" onclick="openPayModal(this.dataset.id)" style="flex:2;padding:8px;border:none;border-radius:8px;background:#2e7d32;color:#fff;font-size:13px;cursor:pointer;font-weight:500;">✓ 結清付款</button>'
-          + '<button data-id="' + p.id + '" onclick="editPayable(this.dataset.id)" style="flex:1;padding:8px;border:1px solid #5c6bc0;border-radius:8px;background:#fff;font-size:13px;cursor:pointer;color:#5c6bc0;">✏️ 修改</button>'
-          + '<button data-id="' + p.id + '" onclick="deletePayable(this.dataset.id)" style="padding:8px 12px;border:1px solid #ddd;border-radius:8px;background:#fff;font-size:13px;cursor:pointer;color:#888;">刪除</button>'
-          + '</div>' : '')
-      + '</div>';
-  }).join('');
-}
-
-var editingPayableId = null;
-
-function editPayable(id) {
-  var p = payables.find(function(x){ return x.id === id; });
-  if (!p) return;
-  editingPayableId = id;
-
-  document.getElementById('edit-payable-body').innerHTML =
-    '<div class="row2" style="margin-bottom:12px;">'
-    + '<div class="fld" style="margin-bottom:0;"><label style="font-size:12px;color:#666;">收貨日期</label>'
-    + '<input type="date" id="ep-date" value="' + (p.date||'') + '" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;width:100%;"></div>'
-    + '<div class="fld" style="margin-bottom:0;"><label style="font-size:12px;color:#666;">廠商名稱</label>'
-    + '<input type="text" id="ep-vendor" value="' + (p.vendor||'') + '" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;width:100%;"></div>'
-    + '</div>'
-    + '<div class="row2" style="margin-bottom:12px;">'
-    + '<div class="fld" style="margin-bottom:0;"><label style="font-size:12px;color:#666;">費用類別</label>'
-    + '<select id="ep-cat" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;width:100%;">'
-    + expCats.map(function(e){ return '<option value="' + e.id + '"' + (p.cat===e.id?' selected':'') + '>' + e.name + '</option>'; }).join('')
-    + '</select></div>'
-    + '<div class="fld" style="margin-bottom:0;"><label style="font-size:12px;color:#666;">金額</label>'
-    + '<input type="number" id="ep-amount" value="' + (p.amount||0) + '" min="0" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;width:100%;"></div>'
-    + '</div>'
-    + '<div class="fld" style="margin-bottom:12px;"><label style="font-size:12px;color:#666;">預計付款日</label>'
-    + '<input type="date" id="ep-due" value="' + (p.dueDate||'') + '" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;width:100%;"></div>'
-    + '<div class="fld"><label style="font-size:12px;color:#666;">備註</label>'
-    + '<input type="text" id="ep-note" value="' + (p.note||'') + '" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;width:100%;"></div>';
-
-  document.getElementById('edit-payable-modal').style.display = 'block';
-}
-
-function closeEditPayable() {
-  document.getElementById('edit-payable-modal').style.display = 'none';
-  editingPayableId = null;
-}
-
-function saveEditPayable() {
-  if (!editingPayableId) return;
-  var p = payables.find(function(x){ return x.id === editingPayableId; });
-  if (!p) return;
-
-  p.date    = document.getElementById('ep-date').value || p.date;
-  p.vendor  = document.getElementById('ep-vendor').value.trim() || p.vendor;
-  p.cat     = document.getElementById('ep-cat').value;
-  p.amount  = parseFloat(document.getElementById('ep-amount').value) || 0;
-  p.dueDate = document.getElementById('ep-due').value || p.dueDate;
-  p.note    = document.getElementById('ep-note').value.trim();
-
-  closeEditPayable();
-  renderPayables();
-
-  // 先刪後加
-  apiPost({action:'deletePayable', id:p.id}, function() {
-    apiPost({action:'addPayable', payable:p}, function(err, data){
-      if (err || !data.ok) { showToast('儲存失敗', false); return; }
-      showToast('✓ 修改已儲存');
-    });
-  });
-}
-
-function addPayable() {
-  var date = document.getElementById('pay-date').value;
-  var vendor = document.getElementById('pay-vendor').value.trim();
-  var cat = document.getElementById('pay-cat').value;
-  var amount = parseFloat(document.getElementById('pay-amount').value) || 0;
-  var due = document.getElementById('pay-due').value;
-  var note = document.getElementById('pay-note').value.trim();
-
-  if (!date) { alert('請選擇收貨日期'); return; }
-  if (!vendor) { alert('請填入廠商名稱'); return; }
-  if (!amount) { alert('請填入金額'); return; }
-
-  var p = {id:uid(), date:date, vendor:vendor, cat:cat, amount:amount, dueDate:due, status:'unpaid', note:note};
-  payables.push(p);
-  renderPayables();
-
-  document.getElementById('pay-vendor').value = '';
-  document.getElementById('pay-amount').value = '';
-  document.getElementById('pay-note').value = '';
-
-  apiPost({action:'addPayable', payable:p}, function(err, data){
-    if (err || !data.ok) { showToast('儲存失敗', false); payables.pop(); renderPayables(); return; }
-    showToast('✓ 應付帳款已記錄');
-  });
-}
-
-function openPayModal(id) {
-  var p = payables.find(function(x){ return x.id === id; });
-  if (!p) return;
-  payingId = id;
-  var today = new Date();
-  var td = today.getFullYear() + '-' + String(today.getMonth()+1).padStart(2,'0') + '-' + String(today.getDate()).padStart(2,'0');
-  var cat = expCats.find(function(e){ return e.id === p.cat; }) || {name:p.cat, color:'#888'};
-
-  document.getElementById('pay-modal-body').innerHTML =
-    '<div style="background:#f5f4f0;border-radius:8px;padding:12px;margin-bottom:16px;font-size:13px;">'
-    + '<div style="font-weight:600;margin-bottom:4px;">' + p.vendor + ' — ' + fmt(p.amount) + '</div>'
-    + '<div style="color:#888;">收貨：' + p.date + '｜類別：' + cat.name + '</div>'
-    + (p.note ? '<div style="color:#aaa;margin-top:4px;">' + p.note + '</div>' : '')
-    + '</div>'
-    + '<div class="fld" style="margin-bottom:12px;"><label style="font-size:12px;color:#666;">實際付款日</label>'
-    + '<input type="date" id="modal-pay-date" value="' + td + '" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;width:100%;"></div>'
-    + '<div class="fld" style="margin-bottom:12px;"><label style="font-size:12px;color:#666;">費用歸屬月（預設收貨月）</label>'
-    + '<input type="month" id="modal-accrual" value="' + p.date.slice(0,7) + '" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;width:100%;"></div>'
-    + '<div class="fld"><label style="font-size:12px;color:#666;">備註</label>'
-    + '<input type="text" id="modal-note" value="' + (p.note||'') + '" placeholder="選填" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;width:100%;"></div>';
-
-  document.getElementById('pay-modal').style.display = 'block';
-}
-
-function closePayModal() {
-  document.getElementById('pay-modal').style.display = 'none';
-  payingId = null;
-}
-
-function confirmPay() {
-  if (!payingId) return;
-  var p = payables.find(function(x){ return x.id === payingId; });
-  if (!p) return;
-
-  var paidDate = document.getElementById('modal-pay-date').value;
-  var accrual = document.getElementById('modal-accrual').value;
-  var note = document.getElementById('modal-note').value.trim();
-
-  if (!paidDate) { alert('請選擇付款日期'); return; }
-
-  var recId = uid();
-  var rec = {
-    id: recId,
-    date: paidDate,
-    type: 'expense',
-    cat: p.cat,
-    amount: p.amount,
-    note: '【結清】' + p.vendor + (note ? ' ' + note : ''),
-    accrual: accrual
-  };
-
-  // 更新本地
-  p.status = 'paid';
-  p.paidDate = paidDate;
-  records.push(rec);
-  closePayModal();
-  renderPayables();
-  renderTodayList();
-  updateSum();
-
-  // 同步雲端
-  apiPost({action:'payPayable', id:p.id, paidDate:paidDate, paidRecordId:recId, record:rec}, function(err, data){
-    if (err || !data.ok) { showToast('儲存失敗，請重試', false); return; }
-    showToast('✓ 已結清，支出記錄已新增');
-  });
-}
-
-function deletePayable(id) {
-  if (!confirm('確定刪除這筆應付帳款？')) return;
-  payables = payables.filter(function(p){ return p.id !== id; });
-  renderPayables();
-  apiPost({action:'deletePayable', id:id}, function(err, data){
-    if (err || !data.ok) { showToast('刪除失敗', false); return; }
-    showToast('✓ 已刪除');
-  });
-}
-
-// ── 損益表 ──
-function initPLYear() {
-  var sel = document.getElementById('pl-year');
-  var now = new Date().getFullYear();
-  sel.innerHTML = '';
-  for (var y = now; y >= now - 3; y--) {
-    sel.innerHTML += '<option value="' + y + '">' + y + ' 年</option>';
-  }
-}
-
-function renderPL() {
-  var year = document.getElementById('pl-year').value;
-  var el = document.getElementById('pl-content');
-  if (!year) { el.innerHTML = '<div class="no-data">請選擇年份</div>'; return; }
-
-  // 找該年所有記錄（用歸屬月或記錄日期）
-  var months = ['01','02','03','04','05','06','07','08','09','10','11','12'];
-
-  // 收集每月資料
-  var mData = {}; // mData['2026-01'] = {opInc, nonopInc, exp:{cat:amt}}
-  months.forEach(function(m) { mData[year+'-'+m] = {opInc:0, nonopInc:0, exp:{}}; });
-
-  records.forEach(function(r) {
-    if (!r.date) return;
-    var recMonth = r.date.slice(0,7);
-    // 支出用歸屬月
-    var month = (r.type === 'expense' && r.accrual) ? String(r.accrual).slice(0,7) : recMonth;
-    if (!mData[month]) return; // 不在該年
-
-    if (r.type === 'income') {
-      var total = incTotal(r);
-      if (r.inType === 'nonoperating') mData[month].nonopInc += total;
-      else mData[month].opInc += total;
-    } else if (r.type === 'expense') {
-      mData[month].exp[r.cat] = (mData[month].exp[r.cat] || 0) + (r.amount || 0);
-    }
-  });
-
-  // 食材成本類別
-  var foodCats = ['food','u1789105131043kl7','u17891051561777zt','u1789105168511r3p','u1789105175993kjn','u1789105188749dle','u178910519636769g','u1789105204061e61'];
-  // 固定/變動費用（食材以外）
-  var otherExpCats = expCats.filter(function(e) { return foodCats.indexOf(e.id) === -1; });
-
-  // 建表格
-  var colHeaders = months.map(function(m) { return m + '月'; });
-  var fullYear = months.map(function(m) { return year + '-' + m; });
-
-  function mVal(month, key, cat) {
-    if (!mData[month]) return 0;
-    if (key === 'opInc') return mData[month].opInc;
-    if (key === 'nonopInc') return mData[month].nonopInc;
-    if (key === 'exp' && cat) return mData[month].exp[cat] || 0;
-    return 0;
-  }
-  function rowTotal(key, cat) {
-    return fullYear.reduce(function(s,m){ return s + mVal(m,key,cat); }, 0);
-  }
-  var FOOD_IDS = ['food','u1789105131043kl7','u17891051561777zt','u1789105168511r3p','u1789105175993kjn','u1789105188749dle','u178910519636769g','u1789105204061e61'];
-  function mGross(month) {
-    var food = FOOD_IDS.reduce(function(s,id){ return s + mVal(month,'exp',id); }, 0);
-    return mData[month] ? mData[month].opInc - food : 0;
-  }
-  function mOpProfit(month) {
-    var total = 0;
-    otherExpCats.forEach(function(e){ total += mVal(month,'exp',e.id); });
-    return mGross(month) - total;
-  }
-  function mNetProfit(month) {
-    return mOpProfit(month) + mVal(month,'nonopInc');
-  }
-
-  function fmtCell(n) {
-    if (n === 0) return '<td style="text-align:right;color:#bbb;padding:6px 12px;min-width:80px;">-</td>';
-    var color = n < 0 ? '#c62828' : '';
-    return '<td style="text-align:right;padding:6px 12px;min-width:80px;' + (color?'color:'+color+';':'') + '">' + fmt(n) + '</td>';
-  }
-  function fmtPct(val, base) {
-    if (!base) return '<td style="text-align:right;color:#bbb;padding:6px 12px;">-</td>';
-    var p = Math.round(val/base*100);
-    var color = p < 0 ? '#c62828' : '#2e7d32';
-    return '<td style="text-align:right;font-size:11px;padding:6px 12px;color:' + color + ';">' + p + '%</td>';
-  }
-  function totalCell(n, bold) {
-    var color = n < 0 ? '#c62828' : '#2e7d32';
-    return '<td style="text-align:right;padding:6px 12px;min-width:80px;font-weight:' + (bold?'600':'400') + ';color:' + color + ';">' + fmt(n) + '</td>';
-  }
-
-  var thStyle = 'style="padding:8px 12px;text-align:right;font-weight:500;font-size:12px;color:#666;white-space:nowrap;min-width:80px;"';
-  var thLStyle = 'style="padding:8px 12px;text-align:left;font-weight:500;font-size:12px;color:#666;min-width:140px;"';
-  var separatorRow = '<tr style="background:#f5f4f0;"><td colspan="' + (months.length+2) + '" style="padding:4px;"></td></tr>';
-
-  // 折線圖用 Canvas
-  var chartMonthLabels = months.map(function(m){ return parseInt(m)+'月'; });
-  var chartOpInc = fullYear.map(function(m){ return mVal(m,'opInc'); });
-  var chartGross = fullYear.map(function(m){ return mGross(m); });
-  var chartOpProfit = fullYear.map(function(m){ return mOpProfit(m); });
-
-  var chartHtml = '<div class="block" style="margin-bottom:12px;">'
-    + '<h3 style="margin-bottom:16px;">走勢圖</h3>'
-    + '<canvas id="pl-chart" style="width:100%;height:260px;"></canvas>'
-    + '</div>';
-
-  var html = chartHtml + '<div style="overflow-x:auto;">'
-    + '<table style="width:100%;border-collapse:collapse;font-size:13px;">'
-    + '<thead><tr style="border-bottom:2px solid #e8e6e0;">'
-    + '<th ' + thLStyle + '>項目</th>'
-    + months.map(function(m){ return '<th ' + thStyle + '>' + m + '月</th>'; }).join('')
-    + '<th ' + thStyle + '>全年</th>'
-    + '</tr></thead><tbody>';
-
-  function addRow(label, vals, isTotal, isPercent, baseVals) {
-    var style = isTotal ? 'font-weight:600;border-top:1px solid #e8e6e0;' : '';
-    html += '<tr style="' + style + '">';
-    html += '<td style="padding:7px 12px;white-space:nowrap;">' + label + '</td>';
-    if (isPercent) {
-      fullYear.forEach(function(m, i) { html += fmtPct(vals[i], baseVals[i]); });
-      html += fmtPct(vals.reduce(function(s,v){return s+v;},0), baseVals.reduce(function(s,v){return s+v;},0));
-    } else {
-      vals.forEach(function(v) { html += fmtCell(v); });
-      var t = vals.reduce(function(s,v){return s+v;},0);
-      html += totalCell(t, isTotal);
-    }
-    html += '</tr>';
-  }
-
-  // 營業收入
-  addRow('營業收入', fullYear.map(function(m){ return mVal(m,'opInc'); }), true);
-  // 食材成本
-  addRow('　－食材成本', fullYear.map(function(m){
-    return FOOD_IDS.reduce(function(s,id){ return s + mVal(m,'exp',id); }, 0);
-  }));
-  // 毛利
-  var grossVals = fullYear.map(function(m){ return mGross(m); });
-  addRow('═ 毛利', grossVals, true);
-  var opIncVals = fullYear.map(function(m){ return mVal(m,'opInc'); });
-  addRow('　毛利率', grossVals, false, true, opIncVals);
-
-  html += separatorRow;
-
-  // 各項費用
-  otherExpCats.forEach(function(e) {
-    addRow('　－' + e.name, fullYear.map(function(m){ return mVal(m,'exp',e.id); }));
-  });
-
-  // 營業淨利
-  var opProfitVals = fullYear.map(function(m){ return mOpProfit(m); });
-  addRow('═ 營業淨利', opProfitVals, true);
-  addRow('　淨利率', opProfitVals, false, true, opIncVals);
-
-  html += separatorRow;
-
-  // 業外收入
-  addRow('＋業外收入', fullYear.map(function(m){ return mVal(m,'nonopInc'); }));
-  // 稅前淨利
-  var netVals = fullYear.map(function(m){ return mNetProfit(m); });
-  addRow('═ 稅前淨利', netVals, true);
-
-  html += '</tbody></table></div>';
-  el.innerHTML = html;
-
-  // 渲染折線圖
-  var canvas = document.getElementById('pl-chart');
-  if (canvas) {
-    var ctx = canvas.getContext('2d');
-    var dpr = window.devicePixelRatio || 1;
-    var rect = canvas.parentElement.getBoundingClientRect();
-    canvas.width = rect.width * dpr;
-    canvas.height = 260 * dpr;
-    canvas.style.width = rect.width + 'px';
-    canvas.style.height = '260px';
-    ctx.scale(dpr, dpr);
-
-    var W = rect.width, H = 260;
-    var padL = 72, padR = 16, padT = 20, padB = 36;
-    var chartW = W - padL - padR;
-    var chartH = H - padT - padB;
-    var n = chartMonthLabels.length;
-
-    // 找最大最小值
-    var allVals = chartOpInc.concat(chartGross).concat(chartOpProfit);
-    var maxV = Math.max.apply(null, allVals.concat([0]));
-    var minV = Math.min.apply(null, allVals.concat([0]));
-    var range = maxV - minV || 1;
-
-    function xPos(i) { return padL + i * chartW / (n-1); }
-    function yPos(v) { return padT + chartH - (v - minV) / range * chartH; }
-
-    // 背景格線
-    ctx.strokeStyle = '#f0ede8';
-    ctx.lineWidth = 1;
-    for (var gi = 0; gi <= 4; gi++) {
-      var gy = padT + gi * chartH / 4;
-      ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(W-padR, gy); ctx.stroke();
-      var gv = maxV - gi * (maxV-minV) / 4;
-      ctx.fillStyle = '#aaa'; ctx.font = '10px sans-serif'; ctx.textAlign = 'right';
-      ctx.fillText(gv>=1000?Math.round(gv/1000)+'k':Math.round(gv), padL-6, gy+4);
-    }
-
-    // 零線
-    if (minV < 0 && maxV > 0) {
-      ctx.strokeStyle = '#ddd'; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(padL, yPos(0)); ctx.lineTo(W-padR, yPos(0)); ctx.stroke();
-    }
-
-    // 折線
-    var series = [
-      {data: chartOpInc,    color: '#2e7d32', label: '營業收入'},
-      {data: chartGross,    color: '#1565c0', label: '毛利'},
-      {data: chartOpProfit, color: '#e65100', label: '營業淨利'}
-    ];
-
-    series.forEach(function(s) {
-      ctx.strokeStyle = s.color;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      s.data.forEach(function(v, i) {
-        if (i === 0) ctx.moveTo(xPos(i), yPos(v));
-        else ctx.lineTo(xPos(i), yPos(v));
-      });
-      ctx.stroke();
-      // 點
-      s.data.forEach(function(v, i) {
-        ctx.fillStyle = s.color;
-        ctx.beginPath(); ctx.arc(xPos(i), yPos(v), 3, 0, Math.PI*2); ctx.fill();
-      });
-    });
-
-    // X 軸標籤
-    ctx.fillStyle = '#888'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
-    chartMonthLabels.forEach(function(lb, i) {
-      ctx.fillText(lb, xPos(i), H - 8);
-    });
-
-    // 圖例
-    var lx = padL;
-    series.forEach(function(s) {
-      ctx.fillStyle = s.color;
-      ctx.fillRect(lx, 4, 16, 3);
-      ctx.fillStyle = '#555'; ctx.font = '11px sans-serif'; ctx.textAlign = 'left';
-      ctx.fillText(s.label, lx+20, 12);
-      lx += ctx.measureText(s.label).width + 36;
-    });
-  }
-}
-
-setToday();
-load(); // 從雲端載入類別和記錄
-var now = new Date();
-var ym = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0');
-document.getElementById('history-month').value = ym;
-document.getElementById('summary-month').value = ym;
-document.getElementById('history-month').addEventListener('change', renderHistory);
-initPLYear();
-document.getElementById('summary-month').addEventListener('change', renderSummary);
-document.getElementById('entry-date').addEventListener('change', function(){ renderTodayList(); updateSum(); });
+if (session) load().catch(e => { $('main').innerHTML = `<div class="card">${esc(e.message)}　<button onclick="location.reload()">重新讀取</button></div>`; });
+else $('login').hidden = false;
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
 </body>
 </html>
